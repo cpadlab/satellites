@@ -3,6 +3,7 @@ import { ThemeSelector } from "./elements/selectors/theme";
 import { LanguageSelector } from "./elements/selectors/language";
 import { SearchPlaces } from "./elements/search";
 import { LayersSelector } from "./elements/selectors/layers";
+import Logo from "@/assets/logo";
 
 interface LayoutProps {
     children: ReactNode;
@@ -12,7 +13,15 @@ const Layout = ({ children }: LayoutProps) => {
     return (
         <div className="min-h-dvh max-h-dvh h-dvh overflow-hidden">
 
-            <div className="fixed top-4 left-4 flex gap-2">
+            <div className="fixed top-4 left-4 flex gap-2 items-center">
+                <Logo className="size-5 text-primary" />
+                <div>
+                    <p className="text-sm leading-none font-semibold">Satellites</p>
+                    <p className="text-xs leading-none">By <a target="_blank" className="hover:border-b" href="https://cpadlab.github.io/">Carlos Padilla</a></p>
+                </div>
+            </div>
+
+            <div className="fixed top-4 left-1/2 -translate-x-1/2 flex gap-2">
                 <SearchPlaces />
                 <LayersSelector />
             </div>
