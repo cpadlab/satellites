@@ -12,6 +12,16 @@
     <link rel="apple-touch-icon" sizes="180x180" href="https://cpadlab.github.io/apple-touch-icon.png" />
     <link rel="manifest" href="https://cpadlab.github.io/site.webmanifest" />
 
+    <script>
+        (function () {
+            const stored = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = stored === 'dark' || ((!stored || stored === 'system') && prefersDark) ? 'dark' : 'light';
+            document.documentElement.classList.add(theme);
+            document.documentElement.style.colorScheme = theme;
+        })();
+    </script>
+
 </head>
 <body>
 
