@@ -1,3 +1,24 @@
 {
-    "title": "Satellites"
+    "title": "Satellites",
+    "layout": {
+        "theme": {
+            "label": "Tema",
+            "aria": "Seleccionar tema (actual: {{theme}})",
+            "tooltip": "Seleccionar tema",
+            "options": {
+                "light": "Claro",
+                "dark": "Oscuro",
+                "system": "Sistema"
+            }
+        },
+        "language": {
+            "label": "Idioma",
+            "aria": "Seleccionar idioma (actual: {{language}})",
+            "tooltip": "Seleccionar idioma",
+            "options": {
+                "es": "Español",
+                "en": "English"
+            }
+        }
+    }
 }

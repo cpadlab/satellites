@@ -1,8 +1,11 @@
+import Layout from "./components/layout/layout"
 
 function App() {
     return (
         <div>
-            <p>Hello World!</p>
+            <Layout>
+                <p>Hello World!</p>
+            </Layout>
         </div>
     )
 }
