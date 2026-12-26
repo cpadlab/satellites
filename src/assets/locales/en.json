@@ -19,6 +19,26 @@
                 "es": "Español",
                 "en": "English"
             }
+        },
+        "search": {
+            "placeholder": "Search a place...",
+            "aria": "Search places",
+            "location": {
+                "tooltip": "My location",
+                "aria": "Use my current location"
+            }
+        },
+        "layers": {
+            "label": "Layers",
+            "aria": "Select satellite layers",
+            "tooltip": "Layers",
+            "options": {
+                "stations": "Stations & ISS",
+                "starlink": "Starlink",
+                "visual": "Visible to the naked eye",
+                "weather": "Weather",
+                "navigation": "Navigation (GPS/Galileo)"
+            }
         }
     }
 }

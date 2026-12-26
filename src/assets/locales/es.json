@@ -19,6 +19,26 @@
                 "es": "Español",
                 "en": "English"
             }
+        },
+        "search": {
+            "placeholder": "Buscar un lugar...",
+            "aria": "Buscar lugares",
+            "location": {
+                "tooltip": "Mi ubicación",
+                "aria": "Usar mi ubicación actual"
+            }
+        },
+        "layers": {
+            "label": "Capas",
+            "aria": "Seleccionar capas de satélites",
+            "tooltip": "Capas",
+            "options": {
+                "stations": "Estaciones e ISS",
+                "starlink": "Starlink",
+                "visual": "Visibles a simple vista",
+                "weather": "Meteorológicos",
+                "navigation": "Navegación (GPS/Galileo)"
+            }
         }
     }
 }
