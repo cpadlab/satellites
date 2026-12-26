@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ThemeProvider } from './contexts/theme';
+import { TooltipProvider } from './components/ui/tooltip';
 
 interface ProvidersProps {
     children: ReactNode;
@@ -8,7 +9,9 @@ interface ProvidersProps {
 export function Providers({ children }: ProvidersProps) {
     return (
         <ThemeProvider defaultTheme="system" storageKey="theme">
-            {children}
+            <TooltipProvider>
+                {children}
+            </TooltipProvider>
         </ThemeProvider>
     );
 }
