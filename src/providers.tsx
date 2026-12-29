@@ -4,6 +4,7 @@ import { TooltipProvider } from './components/ui/tooltip';
 import { LayersProvider } from './contexts/layers';
 import { MapProvider } from './contexts/map';
 import { SatellitesProvider } from './contexts/satellites';
+import { MarkersProvider } from './contexts/markers';
 import { Toaster } from './components/ui/toast';
 import { CookieBanner } from './components/cookies';
 
@@ -18,7 +19,9 @@ export function Providers({ children }: ProvidersProps) {
                 <LayersProvider>
                     <MapProvider>
                         <SatellitesProvider>
-                            {children}
+                            <MarkersProvider>
+                                {children}
+                            </MarkersProvider>
                         </SatellitesProvider>
                         <Toaster />
                         <CookieBanner />

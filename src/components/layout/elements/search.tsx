@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
-import * as maplibregl from "maplibre-gl"
 import { toast } from "@/components/ui/toast"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
@@ -10,6 +9,7 @@ import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList } from "@
 import { useMap } from "@/contexts/map"
 import { loadPlaceHistory, savePlaceToHistory, searchPlaces, type Place } from "@/lib/places"
 import { useSatellites } from "@/contexts/satellites"
+import { useMarkers } from "@/contexts/markers"
 import type { SatelliteLayer } from "@/contexts/layers"
 import { propagateSatellites } from "@/lib/satellites/propagate"
 import { LAYER_COLORS } from "@/lib/satellites/colors"
@@ -20,6 +20,7 @@ export const SearchPlaces = () => {
     const { t: translation, i18n } = useTranslation()
     const { map } = useMap()
     const { layers } = useSatellites()
+    const { addMarker } = useMarkers()
     const [locating, setLocating] = useState(false)
     const [query, setQuery] = useState("")
     const [suggestions, setSuggestions] = useState<Place[]>([])
@@ -27,7 +28,6 @@ export const SearchPlaces = () => {
     const [open, setOpen] = useState(false)
     const [searching, setSearching] = useState(false)
     const [selected, setSelected] = useState("")
-    const markerRef = useRef<maplibregl.Marker | null>(null)
 
     const showHistory = query.trim().length < 3 && history.length > 0
     const items = showHistory ? history : suggestions
@@ -87,10 +87,7 @@ export const SearchPlaces = () => {
 
         if (!map) return
 
-        markerRef.current?.remove()
-        markerRef.current = new maplibregl.Marker({ color: "#e8590c" })
-            .setLngLat([place.longitude, place.latitude])
-            .addTo(map)
+        addMarker(map, place.longitude, place.latitude, "#e8590c")
 
         if (place.boundingBox) {
             map.fitBounds(place.boundingBox, { padding: 64, maxZoom: 14 })
@@ -110,8 +107,7 @@ export const SearchPlaces = () => {
         const position = propagateSatellites([satellite], new Date())[0]
         if (!position) return
 
-        markerRef.current?.remove()
-        markerRef.current = new maplibregl.Marker({ color: LAYER_COLORS[layer] }).setLngLat([position.longitude, position.latitude]).addTo(map)
+        addMarker(map, position.longitude, position.latitude, LAYER_COLORS[layer])
         map.flyTo({ center: [position.longitude, position.latitude], zoom: Math.max(map.getZoom(), 5) })
         window.dispatchEvent(new CustomEvent("select-satellite", { detail: { noradId: satellite.NORAD_CAT_ID, layer } }))
         setQuery(satellite.OBJECT_NAME)
@@ -138,10 +134,7 @@ export const SearchPlaces = () => {
             (position) => {
                 setLocating(false)
                 const { longitude, latitude } = position.coords
-                markerRef.current?.remove()
-                markerRef.current = new maplibregl.Marker({ color: "#e8590c" })
-                    .setLngLat([longitude, latitude])
-                    .addTo(map)
+                addMarker(map, longitude, latitude, "#e8590c")
                 map.flyTo({ center: [longitude, latitude], zoom: Math.max(map.getZoom(), 10) })
             },
             () => {

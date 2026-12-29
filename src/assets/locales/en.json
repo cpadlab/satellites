@@ -134,6 +134,14 @@
             "changedFile": "Source changed to file",
             "oldData": "File data may be outdated compared to the current orbit.",
             "sourceUpload": "Served from your uploaded file"
+        },
+        "markers": {
+            "aria": "Remove markers",
+            "tooltip": "Remove markers",
+            "title": "Remove the markers?",
+            "description": "All the markers you placed on the map will be removed.",
+            "cancel": "Cancel",
+            "confirm": "Remove"
         }
     },
     "cookies": {

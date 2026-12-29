@@ -134,6 +134,14 @@
             "changedFile": "Fuente cambiada a archivo",
             "oldData": "Los datos del archivo pueden estar desactualizados respecto a la órbita actual.",
             "sourceUpload": "Servido desde tu archivo subido"
+        },
+        "markers": {
+            "aria": "Eliminar marcadores",
+            "tooltip": "Eliminar marcadores",
+            "title": "¿Eliminar los marcadores?",
+            "description": "Se quitarán todos los marcadores que has puesto en el mapa.",
+            "cancel": "Cancelar",
+            "confirm": "Eliminar"
         }
     },
     "cookies": {

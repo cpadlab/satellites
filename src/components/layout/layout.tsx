@@ -11,6 +11,7 @@ import { SourcePanel } from "../map/elements/source";
 import Logo from "@/assets/logo";
 import { MapControls } from "../map/elements/controls";
 import { MapScale } from "../map/elements/scale";
+import { ClearMarkersButton } from "../map/elements/markers";
 import { SatelliteLayers } from "../map/elements/layers";
 import { SatelliteHover } from "../map/elements/hover";
 import { SatelliteDetails } from "../map/elements/details";
@@ -53,10 +54,12 @@ const Layout = ({ children }: LayoutProps) => {
             
             <div className="fixed top-4 right-4 flex gap-2 z-10">
                 <div className="flex gap-2 max-md:hidden">
+                    <ClearMarkersButton />
                     <ThemeSelector />
                     <LanguageSelector />
                 </div>
-                <div className="md:hidden">
+                <div className="flex gap-2 md:hidden">
+                    <ClearMarkersButton />
                     <MainMenu />
                 </div>
             </div>
