@@ -70,6 +70,10 @@
         "error": {
             "title": "Could not load {{layer}}",
             "description": "Satellite data is not available right now. Please try again later."
+        },
+        "satellite": {
+            "altitude": "Altitude",
+            "norad": "NORAD"
         }
     }
 }

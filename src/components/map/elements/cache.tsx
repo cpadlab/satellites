@@ -97,7 +97,7 @@ export const CachePanel = () => {
                 <HoverCardTrigger delay={200} closeDelay={200} render={<Button variant="secondary" size="icon" aria-label={translation("layout.layers.label")} />}>
                     <DatabaseIcon className="h-4 w-4" aria-hidden="true" />
                 </HoverCardTrigger>
-                <HoverCardContent side="top" align="start" className="w-80 p-2">
+                <HoverCardContent side="top" align="start" className="max-h-[90dvh] w-80 overflow-y-auto p-2">
                     <div className="flex flex-col">
                         {visibleLayers.map((layer) => (
                             <LayerCacheCollapsible key={layer} layer={layer} now={now} />
