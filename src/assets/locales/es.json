@@ -125,5 +125,19 @@
             "oldData": "Los datos del archivo pueden estar desactualizados respecto a la órbita actual.",
             "sourceUpload": "Servido desde tu archivo subido"
         }
+    },
+    "cookies": {
+        "banner": {
+            "ariaLabel": "Banner de consentimiento de cookies",
+            "title": "Preferencias de cookies",
+            "badge": "Privacidad y analítica",
+            "description": "Esta aplicación utiliza analíticas respetuosas con la privacidad a través de Firebase Analytics para medir el uso del mapa y mejorar la experiencia. No se utilizan cookies publicitarias ni de seguimiento personal.",
+            "policyLink": "Política de cookies",
+            "decline": "Rechazar",
+            "accept": "Aceptar"
+        },
+        "policy": {
+            "title": "Política de Cookies"
+        }
     }
 }

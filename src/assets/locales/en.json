@@ -125,5 +125,19 @@
             "oldData": "File data may be outdated compared to the current orbit.",
             "sourceUpload": "Served from your uploaded file"
         }
+    },
+    "cookies": {
+        "banner": {
+            "ariaLabel": "Cookie consent banner",
+            "title": "Cookie Preferences",
+            "badge": "Privacy & Analytics",
+            "description": "This application uses privacy-friendly analytics via Firebase Analytics to measure map usage and improve the experience. No personal tracking or advertising cookies are used.",
+            "policyLink": "Cookie Policy",
+            "decline": "Decline",
+            "accept": "Accept"
+        },
+        "policy": {
+            "title": "Cookie Policy"
+        }
     }
 }

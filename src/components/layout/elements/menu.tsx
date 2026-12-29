@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CheckIcon, CloudIcon, DatabaseIcon, DownloadIcon, FileJsonIcon, LanguagesIcon, LaptopIcon, LayersIcon, MenuIcon, MoonIcon, SatelliteIcon, SunIcon } from "lucide-react";
+import { CheckIcon, CloudIcon, CookieIcon, DatabaseIcon, DownloadIcon, FileJsonIcon, LanguagesIcon, LaptopIcon, LayersIcon, MenuIcon, MoonIcon, SatelliteIcon, SunIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -11,6 +11,7 @@ import { LAYER_COLORS } from "@/lib/satellites/colors";
 import { CacheInfoContent } from "../../map/elements/cache";
 import { DownloadPanel } from "../../map/elements/download";
 import { SourcePanel } from "../../map/elements/source";
+import { COOKIE_POLICY_URL } from "../../cookies";
 
 const LAYER_OPTIONS: ReadonlyArray<SatelliteLayer> = ["stations", "starlink", "visual", "weather", "navigation"];
 
@@ -121,6 +122,13 @@ export const MainMenu = () => {
                                 ))}
                             </DropdownMenuSubContent>
                         </DropdownMenuSub>
+
+                        <DropdownMenuSeparator />
+
+                        <DropdownMenuItem className="cursor-pointer" render={<a href={COOKIE_POLICY_URL} target="_blank" rel="noopener noreferrer" />}>
+                            <CookieIcon aria-hidden="true" />
+                            {translation("cookies.policy.title")}
+                        </DropdownMenuItem>
 
                     </DropdownMenuGroup>
 
