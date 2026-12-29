@@ -101,7 +101,9 @@
             "period": "Orbital period",
             "epoch": "Data epoch",
             "objectId": "International ID",
-            "minutes": "{{count}} min"
+            "minutes": "{{count}} min",
+            "follow": "Follow",
+            "following": "Following"
         },
         "download": {
             "title": "Download data",

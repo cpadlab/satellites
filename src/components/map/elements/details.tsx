@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
+import { CrosshairIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import { useLayers, type SatelliteLayer } from "@/contexts/layers";
 import { useMap } from "@/contexts/map";
 import { useSatellites } from "@/contexts/satellites";
@@ -44,6 +46,7 @@ export const SatelliteDetails = () => {
     const isMobile = useIsMobile();
     const [selected, setSelected] = useState<SelectedSatellite | null>(null);
     const [now, setNow] = useState(() => new Date());
+    const [following, setFollowing] = useState(false);
 
     useEffect(() => {
 
@@ -61,7 +64,7 @@ export const SatelliteDetails = () => {
             const noradId = feature.properties?.noradId;
             const satellite = layer ? layers[layer]?.satellites.find((candidate) => candidate.NORAD_CAT_ID === noradId) : undefined;
 
-            if (layer && satellite) setSelected({ satellite, layer });
+            if (layer && satellite) { setSelected({ satellite, layer }); setFollowing(false); }
 
         };
 
@@ -70,7 +73,7 @@ export const SatelliteDetails = () => {
         const handleSelectSatellite = (event: Event) => {
             const { noradId, layer } = (event as CustomEvent<{ noradId: number; layer: SatelliteLayer }>).detail;
             const satellite = layers[layer]?.satellites.find((item) => item.NORAD_CAT_ID === noradId);
-            if (satellite) setSelected({ satellite, layer });
+            if (satellite) { setSelected({ satellite, layer }); setFollowing(false); }
         };
         window.addEventListener("select-satellite", handleSelectSatellite);
         return () => {
@@ -127,6 +130,27 @@ export const SatelliteDetails = () => {
 
     }, [map, selected]);
 
+    useEffect(() => {
+
+        if (!map || !selected || !following) return;
+
+        const center = () => {
+            const [position] = propagateSatellites([selected.satellite], new Date());
+            if (position) map.jumpTo({ center: [position.longitude, position.latitude] });
+        };
+
+        center();
+        const interval = window.setInterval(center, 1000);
+        const stop = () => setFollowing(false);
+        map.on("dragstart", stop);
+
+        return () => {
+            window.clearInterval(interval);
+            map.off("dragstart", stop);
+        };
+
+    }, [map, selected, following]);
+
     const position = useMemo(
         () => selected ? propagateSatellites([selected.satellite], now)[0] : undefined,
         [selected, now],
@@ -137,7 +161,7 @@ export const SatelliteDetails = () => {
     const epoch = satellite ? new Date(satellite.EPOCH) : null;
 
     return (
-        <Drawer open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }} swipeDirection={isMobile ? "down" : "right"} showSwipeHandle modal={false}>
+        <Drawer open={selected !== null} onOpenChange={(open) => { if (!open) { setSelected(null); setFollowing(false); } }} swipeDirection={isMobile ? "down" : "right"} showSwipeHandle modal={false}>
             <DrawerContent className="data-[swipe-axis=x]:w-96">
                 {selected && satellite && (
                     <>
@@ -160,7 +184,13 @@ export const SatelliteDetails = () => {
                             <DetailRow label={translation("map.satellite.period")} value={periodMinutes ? translation("map.satellite.minutes", { count: Math.round(periodMinutes) }) : "-"} />
                             <DetailRow label={translation("map.satellite.epoch")} value={epoch ? new Intl.DateTimeFormat(i18n.language, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", }).format(epoch) : "-"} />
                         </div>
-                        
+
+                        <DrawerFooter>
+                            <Button variant={following ? "default" : "secondary"} onClick={() => setFollowing((value) => !value)}>
+                                <CrosshairIcon className="h-4 w-4" aria-hidden="true" />
+                                {translation(following ? "map.satellite.following" : "map.satellite.follow")}
+                            </Button>
+                        </DrawerFooter>
                     </>
                 )}
             </DrawerContent>
