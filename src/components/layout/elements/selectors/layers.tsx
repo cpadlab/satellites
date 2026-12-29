@@ -1,6 +1,7 @@
 import { LayersIcon, SatelliteIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useLayers } from "@/contexts/layers";
@@ -39,14 +40,16 @@ export const LayersSelector = () => {
 
     const { t: translation } = useTranslation();
     const { activeLayers, toggleLayer } = useLayers();
-    const { mode, uploadMeta } = useSatellites();
+    const { mode, uploadMeta, layers } = useSatellites();
+    const total = activeLayers.reduce((sum, layer) => sum + (layers[layer]?.satellites.length ?? 0), 0);
 
     return (
         <DropdownMenu>
 
             <Tooltip>
-                <TooltipTrigger render={<DropdownMenuTrigger render={<Button variant="secondary" size="icon" aria-label={translation("layout.layers.aria")} />} />}>
+                <TooltipTrigger render={<DropdownMenuTrigger render={<Button variant="secondary" className="relative" aria-label={translation("layout.layers.aria")} />} />}>
                     <LayersIcon className="h-4 w-4" aria-hidden="true" />
+                    {total > 0 && <Badge className="absolute -top-2 -right-2 px-1.5 tabular-nums">{total.toLocaleString()}</Badge>}
                 </TooltipTrigger>
                 <TooltipContent>
                     <p>{translation("layout.layers.tooltip")}</p>
@@ -60,7 +63,8 @@ export const LayersSelector = () => {
                     {LAYER_OPTIONS.map(({ value, label }) => (
                         <DropdownMenuCheckboxItem key={value} checked={activeLayers.includes(value)} disabled={mode === "upload" && !(uploadMeta && value in uploadMeta.layers)} onCheckedChange={() => toggleLayer(value)} onSelect={(event) => event.preventDefault()} className="cursor-pointer">
                             <SatelliteIcon color={LAYER_COLORS[value]} />
-                            <span>{translation(label)}</span>
+                            <span className="flex-1">{translation(label)}</span>
+                            {layers[value] && <Badge variant="secondary" className="tabular-nums">{layers[value].satellites.length.toLocaleString()}</Badge>}
                         </DropdownMenuCheckboxItem>
                     ))}
                 </DropdownMenuGroup>

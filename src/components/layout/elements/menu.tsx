@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CheckIcon, CloudIcon, CookieIcon, DatabaseIcon, DownloadIcon, FileJsonIcon, LanguagesIcon, LaptopIcon, LayersIcon, MapIcon, MenuIcon, MoonIcon, RadarIcon, SatelliteIcon, SunIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useLayers, type SatelliteLayer } from "@/contexts/layers";
@@ -30,7 +31,7 @@ export const MainMenu = () => {
     const { t: translation, i18n } = useTranslation();
     const { theme, setTheme } = useTheme();
     const { activeLayers, toggleLayer } = useLayers();
-    const { mode, uploadMeta } = useSatellites();
+    const { mode, uploadMeta, layers } = useSatellites();
     const { basemap, setBasemap } = useBasemap();
     const [sourceOpen, setSourceOpen] = useState(false);
     const [downloadOpen, setDownloadOpen] = useState(false);
@@ -68,7 +69,8 @@ export const MainMenu = () => {
                                 {LAYER_OPTIONS.map((layer) => (
                                     <DropdownMenuCheckboxItem key={layer} checked={activeLayers.includes(layer)} disabled={mode === "upload" && !(uploadMeta && layer in uploadMeta.layers)} onCheckedChange={() => toggleLayer(layer)} onSelect={(event) => event.preventDefault()} className="cursor-pointer">
                                         <SatelliteIcon color={LAYER_COLORS[layer]} />
-                                        <span>{translation(`layout.layers.options.${layer}`)}</span>
+                                        <span className="flex-1">{translation(`layout.layers.options.${layer}`)}</span>
+                                        {layers[layer] && <Badge variant="secondary" className="tabular-nums">{layers[layer].satellites.length.toLocaleString()}</Badge>}
                                     </DropdownMenuCheckboxItem>
                                 ))}
                             </DropdownMenuSubContent>
