@@ -63,7 +63,7 @@ const LayerCacheCollapsible = ({ layer, now }: { layer: SatelliteLayer; now: Dat
                                 })}
                             </p>
                             <p className="text-muted-foreground">
-                                {translation(state.fromCache ? "layout.layers.cache.sourceCache" : "layout.layers.cache.sourceApi")}
+                                {translation(state.origin === "upload" ? "layout.layers.cache.sourceUpload" : state.fromCache ? "layout.layers.cache.sourceCache" : "layout.layers.cache.sourceApi")}
                             </p>
                         </>
                     ) : (

@@ -49,7 +49,8 @@
                 "loading": "Cargando…",
                 "error": "No se ha podido cargar",
                 "ago": "hace {{duration}}",
-                "in": "dentro de {{duration}}"
+                "in": "dentro de {{duration}}",
+                "sourceUpload": "Servido desde tu archivo subido"
             }
         }
     },
@@ -89,6 +90,30 @@
             "aria": "Descargar datos en JSON",
             "elements": "{{count}} elementos",
             "notAvailable": "Sin datos todavía"
+        },
+        "source": {
+            "title": "Fuente de datos",
+            "description": "Elige de dónde salen los datos de satélites.",
+            "api": "API",
+            "file": "Archivo",
+            "aria": "Fuente de datos",
+            "apiDescription": "Datos orbitales de CelesTrak, cacheados localmente durante 2 horas.",
+            "drop": "Arrastra tu JSON aquí o haz clic para elegirlo",
+            "dropHint": "Formato: { \"starlink\": [...], \"stations\": [...] }",
+            "remove": "Quitar archivo",
+            "processing": "Validando…",
+            "invalidJson": "El archivo no es un JSON válido",
+            "invalidFormat": "El formato no es el esperado",
+            "noLayers": "No contiene ninguna capa conocida",
+            "summary": "{{layers}} capas · {{count}} elementos",
+            "uploaded": "Subido {{date}}",
+            "active": "Activa",
+            "useApi": "Usar API",
+            "useFile": "Usar archivo",
+            "changedApi": "Fuente cambiada a API",
+            "changedFile": "Fuente cambiada a archivo",
+            "oldData": "Los datos del archivo pueden estar desactualizados respecto a la órbita actual.",
+            "sourceUpload": "Servido desde tu archivo subido"
         }
     }
 }

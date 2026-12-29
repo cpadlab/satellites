@@ -10,6 +10,7 @@ import { CachePanel } from "../map/elements/cache";
 import { SatelliteHover } from "../map/elements/hover";
 import { SatelliteDetails } from "../map/elements/details";
 import { DownloadPanel } from "../map/elements/download";
+import { SourcePanel } from "../map/elements/source";
 
 interface LayoutProps {
     children: ReactNode;
@@ -40,6 +41,8 @@ const Layout = ({ children }: LayoutProps) => {
             {children}
 
             <DownloadPanel />
+
+            <SourcePanel />
             <CachePanel />
             <MapControls />
 
