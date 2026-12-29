@@ -11,9 +11,9 @@ interface LayoutProps {
 
 const Layout = ({ children }: LayoutProps) => {
     return (
-        <div className="min-h-dvh max-h-dvh h-dvh overflow-hidden">
+        <div className="relative min-h-dvh max-h-dvh h-dvh overflow-hidden">
 
-            <div className="fixed top-4 left-4 flex gap-2 items-center">
+            <div className="fixed top-4 left-4 flex gap-2 items-center z-10">
                 <Logo className="size-5 text-primary" />
                 <div>
                     <p className="text-sm leading-none font-semibold">Satellites</p>
@@ -21,12 +21,12 @@ const Layout = ({ children }: LayoutProps) => {
                 </div>
             </div>
 
-            <div className="fixed top-4 left-1/2 -translate-x-1/2 flex gap-2">
+            <div className="fixed top-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
                 <SearchPlaces />
                 <LayersSelector />
             </div>
             
-            <div className="fixed top-4 right-4 flex gap-2">
+            <div className="fixed top-4 right-4 flex gap-2 z-10">
                 <ThemeSelector />
                 <LanguageSelector />
             </div>

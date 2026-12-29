@@ -1,10 +1,15 @@
 import Layout from "./components/layout/layout"
+import { MapView } from "./components/map/view"
+import { useTheme } from "./contexts/theme"
 
 function App() {
+
+    const { resolvedTheme } = useTheme()
+
     return (
         <div>
             <Layout>
-                <p>Hello World!</p>
+                <MapView dark={resolvedTheme === "dark"} />
             </Layout>
         </div>
     )
