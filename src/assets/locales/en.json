@@ -54,6 +54,10 @@
             "zoom": {
                 "aria": "Zoom level"
             }
+        },
+        "error": {
+            "title": "Could not load {{layer}}",
+            "description": "Satellite data is not available right now. Please try again later."
         }
     }
 }

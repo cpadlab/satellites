@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { useLayers, type SatelliteLayer } from "./layers";
 import { apiSatelliteSource } from "@/lib/satellites/api";
 import type { Satellite, SatelliteSource } from "@/lib/satellites/types";
+import { toast } from "@/components/ui/toast";
+import i18n from "@/lib/i18n";
 
 export type LayerStatus = "idle" | "loading" | "ready" | "error";
 
@@ -53,6 +55,13 @@ export function SatellitesProvider({ children, source = apiSatelliteSource }: Sa
                 })
                 .catch((error: unknown) => {
                     requestedRef.current.delete(layer);
+                    toast.add({
+                        type: "error",
+                        title: i18n.t("map.error.title", {
+                            layer: i18n.t(`layout.layers.options.${layer}`),
+                        }),
+                        description: i18n.t("map.error.description"),
+                    });
                     setLayers((previous) => ({
                         ...previous,
                         [layer]: {

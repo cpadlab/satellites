@@ -54,6 +54,10 @@
             "zoom": {
                 "aria": "Nivel de zoom"
             }
+        },
+        "error": {
+            "title": "No se ha podido cargar {{layer}}",
+            "description": "Los datos de satélites no están disponibles ahora mismo. Inténtalo de nuevo más tarde."
         }
     }
 }
