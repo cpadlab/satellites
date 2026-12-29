@@ -103,7 +103,9 @@
             "objectId": "International ID",
             "minutes": "{{count}} min",
             "follow": "Follow",
-            "following": "Following"
+            "following": "Following",
+            "share": "Share",
+            "copied": "Link copied"
         },
         "download": {
             "title": "Download data",

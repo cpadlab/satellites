@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { getUrlParam, setUrlParams } from "@/lib/url-state";
 
 export type BasemapType = "minimal" | "satellite" | "topographic" | "night";
 
@@ -14,12 +15,13 @@ const BasemapContext = createContext<BasemapContextValue | null>(null);
 export const BasemapProvider = ({ children }: { children: ReactNode }) => {
 
     const [basemap, setBasemap] = useState<BasemapType>(() => {
-        const saved = localStorage.getItem("basemap");
+        const saved = getUrlParam("map") ?? localStorage.getItem("basemap");
         return BASEMAP_TYPES.includes(saved as BasemapType) ? saved as BasemapType : "minimal";
     });
 
     useEffect(() => {
         localStorage.setItem("basemap", basemap);
+        setUrlParams({ map: basemap });
     }, [basemap]);
 
     return <BasemapContext.Provider value={{ basemap, setBasemap }}>{children}</BasemapContext.Provider>;

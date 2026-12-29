@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { getUrlParam, setUrlParams } from '@/lib/url-state';
 
 export type SatelliteLayer = 'stations' | 'starlink' | 'visual' | 'weather' | 'navigation';
 
@@ -43,9 +44,14 @@ function getStoredLayers(storageKey: string, fallback: ReadonlyArray<SatelliteLa
 
 export function LayersProvider({ children, defaultLayers = ['stations', 'visual'], storageKey = 'layers' }: LayersProviderProps) {
 
-    const [activeLayers, setActiveLayers] = useState<ReadonlyArray<SatelliteLayer>>(() =>
-        getStoredLayers(storageKey, defaultLayers)
-    );
+    const [activeLayers, setActiveLayers] = useState<ReadonlyArray<SatelliteLayer>>(() => {
+        const fromUrl = getUrlParam('layers')?.split(',').filter(isSatelliteLayer);
+        return fromUrl && fromUrl.length > 0 ? fromUrl : getStoredLayers(storageKey, defaultLayers);
+    });
+
+    useEffect(() => {
+        setUrlParams({ layers: activeLayers.join(',') });
+    }, [activeLayers]);
 
     const persist = useCallback(
         (nextLayers: ReadonlyArray<SatelliteLayer>) => {

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CrosshairIcon } from "lucide-react";
+import { CrosshairIcon, Share2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/toast";
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import { useLayers, type SatelliteLayer } from "@/contexts/layers";
 import { useMap } from "@/contexts/map";
@@ -9,6 +10,7 @@ import { useSatellites } from "@/contexts/satellites";
 import { LAYER_COLORS } from "@/lib/satellites/colors";
 import { orbitTrack, propagateSatellites } from "@/lib/satellites/propagate";
 import type { Satellite } from "@/lib/satellites/types";
+import { getUrlParam, setUrlParams } from "@/lib/url-state";
 
 interface SelectedSatellite {
     satellite: Satellite;
@@ -90,6 +92,18 @@ export const SatelliteDetails = () => {
     }, [selected]);
 
     useEffect(() => {
+        if (selected) setUrlParams({ sat: String(selected.satellite.NORAD_CAT_ID), layer: selected.layer });
+    }, [selected]);
+
+    useEffect(() => {
+        const noradId = Number(getUrlParam("sat"));
+        const layer = getUrlParam("layer") as SatelliteLayer | null;
+        if (!noradId || !layer || selected) return;
+        const satellite = layers[layer]?.satellites.find((item) => item.NORAD_CAT_ID === noradId);
+        if (satellite) setSelected({ satellite, layer });
+    }, [layers, selected]);
+
+    useEffect(() => {
 
         if (!map || !selected) return;
 
@@ -161,7 +175,7 @@ export const SatelliteDetails = () => {
     const epoch = satellite ? new Date(satellite.EPOCH) : null;
 
     return (
-        <Drawer open={selected !== null} onOpenChange={(open) => { if (!open) { setSelected(null); setFollowing(false); } }} swipeDirection={isMobile ? "down" : "right"} showSwipeHandle modal={false}>
+        <Drawer open={selected !== null} onOpenChange={(open) => { if (!open) { setSelected(null); setFollowing(false); setUrlParams({ sat: null, layer: null }); } }} swipeDirection={isMobile ? "down" : "right"} showSwipeHandle modal={false}>
             <DrawerContent className="data-[swipe-axis=x]:w-96">
                 {selected && satellite && (
                     <>
@@ -185,8 +199,12 @@ export const SatelliteDetails = () => {
                             <DetailRow label={translation("map.satellite.epoch")} value={epoch ? new Intl.DateTimeFormat(i18n.language, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", }).format(epoch) : "-"} />
                         </div>
 
-                        <DrawerFooter>
-                            <Button variant={following ? "default" : "secondary"} onClick={() => setFollowing((value) => !value)}>
+                        <DrawerFooter className="flex-row gap-2">
+                            <Button variant="secondary" className="flex-1" onClick={() => { void navigator.clipboard.writeText(window.location.href); toast.add({ type: "success", title: translation("map.satellite.copied") }); }}>
+                                <Share2Icon className="h-4 w-4" aria-hidden="true" />
+                                {translation("map.satellite.share")}
+                            </Button>
+                            <Button variant={following ? "default" : "secondary"} className="flex-1" onClick={() => setFollowing((value) => !value)}>
                                 <CrosshairIcon className="h-4 w-4" aria-hidden="true" />
                                 {translation(following ? "map.satellite.following" : "map.satellite.follow")}
                             </Button>
