@@ -30,7 +30,11 @@
                 "errorDescription": "Check that you have allowed location access in your browser and try again.",
                 "insecureTitle": "Location unavailable on this connection",
                 "insecureDescription": "Browsers only allow location on secure connections (HTTPS or localhost)."
-            }
+            },
+            "recent": "Recent searches",
+            "noResults": "No results for \"{{query}}\"",
+            "errorTitle": "Could not search for the place",
+            "errorDescription": "Try again in a few seconds."
         },
         "layers": {
             "label": "Layers",
