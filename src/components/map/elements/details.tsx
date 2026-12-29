@@ -5,7 +5,7 @@ import { useLayers, type SatelliteLayer } from "@/contexts/layers";
 import { useMap } from "@/contexts/map";
 import { useSatellites } from "@/contexts/satellites";
 import { LAYER_COLORS } from "@/lib/satellites/colors";
-import { propagateSatellites } from "@/lib/satellites/propagate";
+import { orbitTrack, propagateSatellites } from "@/lib/satellites/propagate";
 import type { Satellite } from "@/lib/satellites/types";
 
 interface SelectedSatellite {
@@ -85,6 +85,47 @@ export const SatelliteDetails = () => {
         const interval = window.setInterval(() => setNow(new Date()), 1000);
         return () => window.clearInterval(interval);
     }, [selected]);
+
+    useEffect(() => {
+
+        if (!map || !selected) return;
+
+        const draw = () => {
+            const data = { type: "Feature" as const, properties: {}, geometry: { type: "MultiLineString" as const, coordinates: orbitTrack(selected.satellite, new Date()) } };
+            const source = map.getSource("satellite-orbit") as { setData: (data: unknown) => void } | undefined;
+            if (source) source.setData(data);
+            else map.addSource("satellite-orbit", { type: "geojson", data, lineMetrics: true });
+            if (!map.getLayer("satellite-orbit")) {
+                map.addLayer({ id: "satellite-orbit", type: "line", source: "satellite-orbit", paint: { "line-width": 2, "line-opacity": 0.85, "line-gradient": ["interpolate", ["linear"], ["line-progress"], 0, LAYER_COLORS[selected.layer], 1, LAYER_COLORS[selected.layer]] } });
+            }
+        };
+
+        draw();
+
+        let frame = 0;
+        const start = performance.now();
+        const animate = (time: number) => {
+            const progress = Math.min((time - start) / 1200, 1);
+            if (map.getLayer("satellite-orbit")) {
+                const color = LAYER_COLORS[selected.layer];
+                map.setPaintProperty("satellite-orbit", "line-gradient", ["interpolate", ["linear"], ["line-progress"], 0, color, Math.max(progress, 0.001), color, Math.min(progress + 0.001, 1), "rgba(0, 0, 0, 0)"]);
+            }
+            if (progress < 1) frame = requestAnimationFrame(animate);
+        };
+        frame = requestAnimationFrame(animate);
+
+        const interval = window.setInterval(draw, 30000);
+        map.on("style.load", draw);
+
+        return () => {
+            cancelAnimationFrame(frame);
+            window.clearInterval(interval);
+            map.off("style.load", draw);
+            if (map.getLayer("satellite-orbit")) map.removeLayer("satellite-orbit");
+            if (map.getSource("satellite-orbit")) map.removeSource("satellite-orbit");
+        };
+
+    }, [map, selected]);
 
     const position = useMemo(
         () => selected ? propagateSatellites([selected.satellite], now)[0] : undefined,

@@ -72,3 +72,27 @@ export function positionsToGeoJSON(
         })),
     };
 }
+
+export function orbitTrack(satellite: Satellite, from: Date): number[][][] {
+
+    const periodMinutes = satellite.MEAN_MOTION > 0 ? 1440 / satellite.MEAN_MOTION : 90;
+    const steps = 240;
+    const segments: number[][][] = [];
+    let segment: number[][] = [];
+    let previousLongitude: number | null = null;
+
+    for (let step = 0; step <= steps; step++) {
+        const date = new Date(from.getTime() + periodMinutes * 60000 * step / steps);
+        const [position] = propagateSatellites([satellite], date);
+        if (!position) continue;
+        if (previousLongitude !== null && Math.abs(position.longitude - previousLongitude) > 180 && segment.length > 1) {
+            segments.push(segment);
+            segment = [];
+        }
+        segment.push([position.longitude, position.latitude]);
+        previousLongitude = position.longitude;
+    }
+
+    if (segment.length > 1) segments.push(segment);
+    return segments;
+}
