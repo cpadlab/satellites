@@ -10,6 +10,7 @@ import { DownloadPanel } from "../map/elements/download";
 import { SourcePanel } from "../map/elements/source";
 import Logo from "@/assets/logo";
 import { MapControls } from "../map/elements/controls";
+import { MapScale } from "../map/elements/scale";
 import { SatelliteLayers } from "../map/elements/layers";
 import { SatelliteHover } from "../map/elements/hover";
 import { SatelliteDetails } from "../map/elements/details";
@@ -69,6 +70,7 @@ const Layout = ({ children }: LayoutProps) => {
             </div>
 
             <MapControls />
+            <MapScale />
 
             <SatelliteLayers />
             <SatelliteHover />
