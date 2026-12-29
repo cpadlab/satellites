@@ -3,6 +3,7 @@ import type * as maplibregl from "maplibre-gl";
 import { useLayers, type SatelliteLayer } from "@/contexts/layers";
 import { useMap } from "@/contexts/map";
 import { useSatellites } from "@/contexts/satellites";
+import { useTime } from "@/contexts/time";
 import { positionsToGeoJSON, propagateSatellites } from "@/lib/satellites/propagate";
 import { LAYER_COLORS } from "@/lib/satellites/colors";
 
@@ -49,6 +50,7 @@ export const SatelliteLayers = () => {
     const { map } = useMap();
     const { activeLayers } = useLayers();
     const { layers } = useSatellites();
+    const { now, offsetMinutes } = useTime();
 
     useEffect(() => {
 
@@ -67,7 +69,7 @@ export const SatelliteLayers = () => {
                 const state = layers[layer];
                 if (!state || state.status !== "ready") continue;
                 const source = map.getSource(sourceId(layer)) as maplibregl.GeoJSONSource | undefined;
-                source?.setData(positionsToGeoJSON(propagateSatellites(state.satellites, new Date())));
+                source?.setData(positionsToGeoJSON(propagateSatellites(state.satellites, now())));
             }
 
         };
@@ -83,7 +85,7 @@ export const SatelliteLayers = () => {
             map.off("style.load", handleStyleLoad);
         };
 
-    }, [map, activeLayers, layers]);
+    }, [map, activeLayers, layers, now, offsetMinutes]);
 
     useEffect(() => {
         

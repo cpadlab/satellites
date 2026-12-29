@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CheckIcon, CloudIcon, CookieIcon, DatabaseIcon, DownloadIcon, FileJsonIcon, LanguagesIcon, LaptopIcon, LayersIcon, MapIcon, MenuIcon, MoonIcon, RadarIcon, SatelliteIcon, SunIcon } from "lucide-react";
+import { CheckIcon, ClockIcon, CloudIcon, CookieIcon, DatabaseIcon, DownloadIcon, FileJsonIcon, LanguagesIcon, LaptopIcon, LayersIcon, MapIcon, MenuIcon, MoonIcon, RadarIcon, SatelliteIcon, SunIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -14,6 +14,7 @@ import { CacheInfoContent } from "../../map/elements/cache";
 import { DownloadPanel } from "../../map/elements/download";
 import { SourcePanel } from "../../map/elements/source";
 import { PassesPanel } from "../../map/elements/passes";
+import { TimeContent } from "../../map/elements/time";
 import { COOKIE_POLICY_URL } from "../../cookies";
 
 const LAYER_OPTIONS: ReadonlyArray<SatelliteLayer> = ["stations", "starlink", "visual", "weather", "navigation"];
@@ -105,6 +106,16 @@ export const MainMenu = () => {
                             {mode === "api" ? <CloudIcon aria-hidden="true" /> : <FileJsonIcon aria-hidden="true" />}
                             {translation("map.source.title")}
                         </DropdownMenuItem>
+
+                        <DropdownMenuSub>
+                            <DropdownMenuSubTrigger className="cursor-pointer">
+                                <ClockIcon aria-hidden="true" />
+                                {translation("map.time.title")}
+                            </DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent className="p-0">
+                                <TimeContent />
+                            </DropdownMenuSubContent>
+                        </DropdownMenuSub>
 
                         <DropdownMenuItem className="cursor-pointer" onClick={() => setPassesOpen(true)}>
                             <RadarIcon aria-hidden="true" />

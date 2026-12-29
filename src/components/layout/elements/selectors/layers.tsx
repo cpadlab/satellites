@@ -49,7 +49,7 @@ export const LayersSelector = () => {
             <Tooltip>
                 <TooltipTrigger render={<DropdownMenuTrigger render={<Button variant="secondary" className="relative" aria-label={translation("layout.layers.aria")} />} />}>
                     <LayersIcon className="h-4 w-4" aria-hidden="true" />
-                    {total > 0 && <Badge className="absolute -top-2 -right-2 px-1.5 tabular-nums">{total.toLocaleString()}</Badge>}
+                    {total > 0 && <Badge className="absolute -top-1.5 -right-1.5 h-4 min-w-4 justify-center px-1 text-[10px] leading-none tabular-nums">{total.toLocaleString()}</Badge>}
                 </TooltipTrigger>
                 <TooltipContent>
                     <p>{translation("layout.layers.tooltip")}</p>

@@ -15,6 +15,7 @@ import { ClearMarkersButton } from "../map/elements/markers";
 import { BasemapSelector } from "../map/elements/basemap";
 import { PassesPanel } from "../map/elements/passes";
 import { MapAttribution } from "../map/elements/attribution";
+import { TimePanel } from "../map/elements/time";
 import { SatelliteLayers } from "../map/elements/layers";
 import { SatelliteHover } from "../map/elements/hover";
 import { SatelliteDetails } from "../map/elements/details";
@@ -73,6 +74,7 @@ const Layout = ({ children }: LayoutProps) => {
                 <div className="fixed bottom-4 left-40 z-10 flex gap-2 max-md:hidden">
                 <BasemapSelector />
                 <PassesPanel />
+                <TimePanel />
             </div>
             <CachePanel />
                 <DownloadPanel />

@@ -11,6 +11,7 @@ import { LAYER_COLORS } from "@/lib/satellites/colors";
 import { orbitTrack, propagateSatellites } from "@/lib/satellites/propagate";
 import type { Satellite } from "@/lib/satellites/types";
 import { getUrlParam, setUrlParams } from "@/lib/url-state";
+import { useTime } from "@/contexts/time";
 
 interface SelectedSatellite {
     satellite: Satellite;
@@ -49,6 +50,7 @@ export const SatelliteDetails = () => {
     const [selected, setSelected] = useState<SelectedSatellite | null>(null);
     const [now, setNow] = useState(() => new Date());
     const [following, setFollowing] = useState(false);
+    const { now: timeNow, offsetMinutes } = useTime();
 
     useEffect(() => {
 
@@ -87,9 +89,9 @@ export const SatelliteDetails = () => {
 
     useEffect(() => {
         if (!selected) return;
-        const interval = window.setInterval(() => setNow(new Date()), 1000);
+        const interval = window.setInterval(() => setNow(timeNow()), 1000);
         return () => window.clearInterval(interval);
-    }, [selected]);
+    }, [selected, timeNow]);
 
     useEffect(() => {
         if (selected) setUrlParams({ sat: String(selected.satellite.NORAD_CAT_ID), layer: selected.layer });
@@ -108,7 +110,7 @@ export const SatelliteDetails = () => {
         if (!map || !selected) return;
 
         const draw = () => {
-            const data = { type: "Feature" as const, properties: {}, geometry: { type: "MultiLineString" as const, coordinates: orbitTrack(selected.satellite, new Date()) } };
+            const data = { type: "Feature" as const, properties: {}, geometry: { type: "MultiLineString" as const, coordinates: orbitTrack(selected.satellite, timeNow()) } };
             const source = map.getSource("satellite-orbit") as { setData: (data: unknown) => void } | undefined;
             if (source) source.setData(data);
             else map.addSource("satellite-orbit", { type: "geojson", data, lineMetrics: true });
@@ -142,14 +144,14 @@ export const SatelliteDetails = () => {
             if (map.getSource("satellite-orbit")) map.removeSource("satellite-orbit");
         };
 
-    }, [map, selected]);
+    }, [map, selected, timeNow, offsetMinutes]);
 
     useEffect(() => {
 
         if (!map || !selected || !following) return;
 
         const center = () => {
-            const [position] = propagateSatellites([selected.satellite], new Date());
+            const [position] = propagateSatellites([selected.satellite], timeNow());
             if (position) map.jumpTo({ center: [position.longitude, position.latitude] });
         };
 
@@ -163,7 +165,7 @@ export const SatelliteDetails = () => {
             map.off("dragstart", stop);
         };
 
-    }, [map, selected, following]);
+    }, [map, selected, following, timeNow]);
 
     const position = useMemo(
         () => selected ? propagateSatellites([selected.satellite], now)[0] : undefined,

@@ -165,6 +165,15 @@
             "maxElevation": "Elevación máxima {{degrees}}°",
             "errorTitle": "No se ha podido obtener tu ubicación",
             "errorDescription": "Permite la ubicación para calcular los pasos sobre ti."
+        },
+        "time": {
+            "aria": "Tiempo",
+            "tooltip": "Tiempo",
+            "title": "Tiempo",
+            "now": "Ahora",
+            "reset": "Volver a ahora",
+            "offset": "+{{hours}} h",
+            "offsetNegative": "{{hours}} h"
         }
     },
     "cookies": {

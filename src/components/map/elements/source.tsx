@@ -71,7 +71,7 @@ export const SourcePanel = ({ open: controlledOpen, onOpenChange, hideTrigger = 
                 {!hideTrigger && (
                     <DialogTrigger render={(<Button variant="secondary" size="icon" className="relative" aria-label={translation("map.source.aria")}/>)}>
                         {mode === "api" ? <CloudIcon className="h-4 w-4" aria-hidden="true" /> : <FileJsonIcon className="h-4 w-4" aria-hidden="true" />}
-                        <Badge className="absolute -top-1.5 -right-1.5 h-4 px-1 text-[10px]">{translation(mode === "api" ? "map.source.api" : "map.source.file")}</Badge>
+                        <Badge className="absolute -top-1.5 -right-1.5 h-4 min-w-4 justify-center px-1 text-[10px] leading-none tabular-nums">{translation(mode === "api" ? "map.source.api" : "map.source.file")}</Badge>
                     </DialogTrigger>
                 )}
                 
