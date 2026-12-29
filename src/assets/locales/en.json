@@ -81,6 +81,14 @@
             "epoch": "Data epoch",
             "objectId": "International ID",
             "minutes": "{{count}} min"
+        },
+        "download": {
+            "title": "Download data",
+            "description": "Choose the layers to include in the JSON.",
+            "download": "Download JSON",
+            "aria": "Download data as JSON",
+            "elements": "{{count}} elements",
+            "notAvailable": "No data yet"
         }
     }
 }

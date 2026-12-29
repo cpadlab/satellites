@@ -81,6 +81,14 @@
             "epoch": "Época de los datos",
             "objectId": "ID internacional",
             "minutes": "{{count}} min"
+        },
+        "download": {
+            "title": "Descargar datos",
+            "description": "Elige las capas que quieres incluir en el JSON.",
+            "download": "Descargar JSON",
+            "aria": "Descargar datos en JSON",
+            "elements": "{{count}} elementos",
+            "notAvailable": "Sin datos todavía"
         }
     }
 }
