@@ -25,7 +25,11 @@
             "aria": "Search places",
             "location": {
                 "tooltip": "My location",
-                "aria": "Use my current location"
+                "aria": "Use my current location",
+                "errorTitle": "Could not get your location",
+                "errorDescription": "Check that you have allowed location access in your browser and try again.",
+                "insecureTitle": "Location unavailable on this connection",
+                "insecureDescription": "Browsers only allow location on secure connections (HTTPS or localhost)."
             }
         },
         "layers": {

@@ -25,7 +25,11 @@
             "aria": "Buscar lugares",
             "location": {
                 "tooltip": "Mi ubicación",
-                "aria": "Usar mi ubicación actual"
+                "aria": "Usar mi ubicación actual",
+                "errorTitle": "No se ha podido obtener tu ubicación",
+                "errorDescription": "Comprueba que has dado permiso de ubicación al navegador e inténtalo de nuevo.",
+                "insecureTitle": "Ubicación no disponible en esta conexión",
+                "insecureDescription": "El navegador solo permite la ubicación en conexiones seguras (HTTPS o localhost)."
             }
         },
         "layers": {
