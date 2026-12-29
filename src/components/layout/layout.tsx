@@ -4,6 +4,7 @@ import { LanguageSelector } from "./elements/selectors/language";
 import { SearchPlaces } from "./elements/search";
 import { LayersSelector } from "./elements/selectors/layers";
 import Logo from "@/assets/logo";
+import { MapControls } from "../map/elements/controls";
 
 interface LayoutProps {
     children: ReactNode;
@@ -32,6 +33,8 @@ const Layout = ({ children }: LayoutProps) => {
             </div>
             
             {children}
+
+            <MapControls />
 
         </div>
     );

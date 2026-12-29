@@ -40,5 +40,20 @@
                 "navigation": "Navegación (GPS/Galileo)"
             }
         }
+    },
+    "map": {
+        "controls": {
+            "zoomIn": {
+                "tooltip": "Acercar",
+                "aria": "Acercar el mapa"
+            },
+            "zoomOut": {
+                "tooltip": "Alejar",
+                "aria": "Alejar el mapa"
+            },
+            "zoom": {
+                "aria": "Nivel de zoom"
+            }
+        }
     }
 }

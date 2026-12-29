@@ -4,6 +4,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import darkStyle from "@/assets/mapgl/dark.json";
 import lightStyle from "@/assets/mapgl/light.json";
+import { useMap } from "@/contexts/map";
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -15,6 +16,7 @@ export function MapView({ dark }: { dark: boolean }) {
     const containerRef = useRef<HTMLDivElement>(null);
     const mapRef = useRef<maplibregl.Map | null>(null);
     const styleRef = useRef(dark ? DARK_STYLE : LIGHT_STYLE);
+    const { setMap } = useMap();
 
     useEffect(() => {
 
@@ -28,7 +30,10 @@ export function MapView({ dark }: { dark: boolean }) {
             attributionControl: false,
         });
 
+        setMap(mapRef.current);
+
         return () => {
+            setMap(null);
             mapRef.current?.remove();
             mapRef.current = null;
         };
