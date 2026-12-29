@@ -1,6 +1,6 @@
 import { createStore, get, set } from "idb-keyval";
 import type { SatelliteLayer } from "@/contexts/layers";
-import { parseSatellites, type Satellite, type SatelliteSource } from "./types";
+import { parseSatellites, type LayerData, type Satellite, type SatelliteSource } from "./types";
 
 const CELESTRAK_URL = "https://celestrak.org/NORAD/elements/gp.php";
 const CELESTRAK_SUPPLEMENTAL_URL = "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php";
@@ -60,17 +60,25 @@ export const apiSatelliteSource: SatelliteSource = {
 
         const cached: unknown = await get(layer, store).catch(() => undefined);
 
+        const toLayerData = (entry: CachedLayer, fromCache: boolean): LayerData => ({
+            satellites: parseSatellites(entry.satellites),
+            cachedAt: new Date(entry.fetchedAt),
+            nextRefreshAt: new Date(entry.fetchedAt + CACHE_TTL_MS),
+            fromCache,
+        });
+
         if (isCachedLayer(cached) && Date.now() - cached.fetchedAt < CACHE_TTL_MS) {
-            return parseSatellites(cached.satellites);
+            return toLayerData(cached, true);
         }
 
         try {
             const satellites = await fetchLayer(layer);
-            await set(layer, { fetchedAt: Date.now(), satellites } satisfies CachedLayer, store).catch(() => undefined);
-            return satellites;
+            const entry: CachedLayer = { fetchedAt: Date.now(), satellites };
+            await set(layer, entry, store).catch(() => undefined);
+            return toLayerData(entry, false);
         } catch (error) {
             if (isCachedLayer(cached)) {
-                return parseSatellites(cached.satellites);
+                return toLayerData(cached, true);
             }
             throw error;
         }

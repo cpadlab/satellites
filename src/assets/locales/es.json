@@ -38,6 +38,18 @@
                 "visual": "Visibles a simple vista",
                 "weather": "Meteorológicos",
                 "navigation": "Navegación (GPS/Galileo)"
+            },
+            "cache": {
+                "elements": "{{count}} elementos cacheados",
+                "cached": "Cacheado {{relative}} ({{date}})",
+                "next": "Próxima actualización {{relative}} ({{date}})",
+                "sourceCache": "Servido desde la caché local",
+                "sourceApi": "Descargado ahora de CelesTrak",
+                "notCached": "Todavía sin cachear",
+                "loading": "Cargando…",
+                "error": "No se ha podido cargar",
+                "ago": "hace {{duration}}",
+                "in": "dentro de {{duration}}"
             }
         }
     },

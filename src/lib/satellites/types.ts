@@ -20,8 +20,15 @@ export interface Satellite {
     MEAN_MOTION_DDOT: number;
 }
 
+export interface LayerData {
+    satellites: ReadonlyArray<Satellite>;
+    cachedAt: Date;
+    nextRefreshAt: Date;
+    fromCache: boolean;
+}
+
 export interface SatelliteSource {
-    getLayer: (layer: SatelliteLayer) => Promise<ReadonlyArray<Satellite>>;
+    getLayer: (layer: SatelliteLayer) => Promise<LayerData>;
 }
 
 const STRING_FIELDS: ReadonlyArray<keyof Satellite> = [

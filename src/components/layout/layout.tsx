@@ -6,6 +6,7 @@ import { LayersSelector } from "./elements/selectors/layers";
 import Logo from "@/assets/logo";
 import { MapControls } from "../map/elements/controls";
 import { SatelliteLayers } from "../map/elements/layers";
+import { CachePanel } from "../map/elements/cache";
 
 interface LayoutProps {
     children: ReactNode;
@@ -36,6 +37,8 @@ const Layout = ({ children }: LayoutProps) => {
             {children}
 
             <SatelliteLayers />
+
+            <CachePanel />
             <MapControls />
 
         </div>

@@ -38,6 +38,18 @@
                 "visual": "Visible to the naked eye",
                 "weather": "Weather",
                 "navigation": "Navigation (GPS/Galileo)"
+            },
+            "cache": {
+                "elements": "{{count}} cached elements",
+                "cached": "Cached {{relative}} ({{date}})",
+                "next": "Next refresh {{relative}} ({{date}})",
+                "sourceCache": "Served from the local cache",
+                "sourceApi": "Just downloaded from CelesTrak",
+                "notCached": "Not cached yet",
+                "loading": "Loading…",
+                "error": "Could not load",
+                "ago": "{{duration}} ago",
+                "in": "in {{duration}}"
             }
         }
     },

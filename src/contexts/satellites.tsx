@@ -11,6 +11,9 @@ export interface LayerState {
     status: LayerStatus;
     satellites: ReadonlyArray<Satellite>;
     error: string | null;
+    cachedAt: Date | null;
+    nextRefreshAt: Date | null;
+    fromCache: boolean;
 }
 
 type LayersState = Partial<Record<SatelliteLayer, LayerState>>;
@@ -25,7 +28,7 @@ interface SatellitesProviderProps {
     source?: SatelliteSource;
 }
 
-const EMPTY_LAYER: LayerState = { status: "idle", satellites: [], error: null };
+const EMPTY_LAYER: LayerState = { status: "idle", satellites: [], error: null, cachedAt: null, nextRefreshAt: null, fromCache: false };
 
 const SatellitesContext = createContext<SatellitesContextValue | undefined>(undefined);
 
@@ -43,14 +46,21 @@ export function SatellitesProvider({ children, source = apiSatelliteSource }: Sa
 
             setLayers((previous) => ({
                 ...previous,
-                [layer]: { status: "loading", satellites: [], error: null },
+                [layer]: { status: "loading", satellites: [], error: null, cachedAt: null, nextRefreshAt: null, fromCache: false },
             }));
 
             source.getLayer(layer)
-                .then((satellites) => {
+                .then((data) => {
                     setLayers((previous) => ({
                         ...previous,
-                        [layer]: { status: "ready", satellites, error: null },
+                        [layer]: {
+                            status: "ready",
+                            satellites: data.satellites,
+                            error: null,
+                            cachedAt: data.cachedAt,
+                            nextRefreshAt: data.nextRefreshAt,
+                            fromCache: data.fromCache,
+                        },
                     }));
                 })
                 .catch((error: unknown) => {
@@ -68,6 +78,9 @@ export function SatellitesProvider({ children, source = apiSatelliteSource }: Sa
                             status: "error",
                             satellites: [],
                             error: error instanceof Error ? error.message : "Unknown error",
+                            cachedAt: null,
+                            nextRefreshAt: null,
+                            fromCache: false,
                         },
                     }));
                 });
