@@ -14,6 +14,7 @@ import { MapScale } from "../map/elements/scale";
 import { ClearMarkersButton } from "../map/elements/markers";
 import { BasemapSelector } from "../map/elements/basemap";
 import { PassesPanel } from "../map/elements/passes";
+import { MapAttribution } from "../map/elements/attribution";
 import { SatelliteLayers } from "../map/elements/layers";
 import { SatelliteHover } from "../map/elements/hover";
 import { SatelliteDetails } from "../map/elements/details";
@@ -80,6 +81,7 @@ const Layout = ({ children }: LayoutProps) => {
 
             <MapControls />
             <MapScale />
+            <MapAttribution />
 
             <SatelliteLayers />
             <SatelliteHover />
