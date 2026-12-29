@@ -58,6 +58,10 @@
             "aria": "Abrir menú",
             "tooltip": "Menú",
             "cache": "Información de caché"
+        },
+        "tooSmall": {
+            "title": "Pantalla demasiado pequeña",
+            "description": "Esta aplicación necesita al menos 320 píxeles de ancho para mostrar el mapa correctamente. Gira el dispositivo o amplía la ventana."
         }
     },
     "map": {

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { SearchPlaces } from "./elements/search";
 import { MainMenu } from "./elements/menu";
 import { ThemeSelector } from "./elements/selectors/theme";
@@ -18,8 +19,19 @@ interface LayoutProps {
 }
 
 const Layout = ({ children }: LayoutProps) => {
+
+    const { t: translation } = useTranslation();
+
     return (
         <div className="relative min-h-dvh max-h-dvh h-dvh overflow-hidden">
+
+            <div className="fixed inset-0 z-50 hidden flex-col items-center justify-center gap-4 bg-background px-6 text-center max-[319px]:flex" role="alert">
+                <Logo className="size-10 text-primary" />
+                <div className="flex flex-col gap-2">
+                    <p className="text-base font-semibold">{translation("layout.tooSmall.title")}</p>
+                    <p className="text-sm text-muted-foreground">{translation("layout.tooSmall.description")}</p>
+                </div>
+            </div>
 
             <div className="fixed top-4 left-4 flex gap-2 items-center z-10">
                 <Logo className="size-5 text-primary" />

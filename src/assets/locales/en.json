@@ -58,6 +58,10 @@
             "aria": "Open menu",
             "tooltip": "Menu",
             "cache": "Cache information"
+        },
+        "tooSmall": {
+            "title": "Screen too small",
+            "description": "This app needs at least 320 pixels of width to display the map properly. Rotate your device or widen the window."
         }
     },
     "map": {
