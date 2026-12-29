@@ -149,7 +149,7 @@ export const SearchPlaces = () => {
         <Command shouldFilter={false} value={selected} onValueChange={setSelected} className="w-full overflow-visible bg-transparent">
             <Popover open={open && (items.length > 0 || satelliteMatches.length > 0 || (query.trim().length >= 3 && !searching))} onOpenChange={setOpen}>
                 
-                <PopoverTrigger render={<div className="w-full" onClickCapture={(event) => event.stopPropagation()} />}>
+                <PopoverTrigger nativeButton={false} render={<div className="w-full" onClickCapture={(event) => { if ((event.target as HTMLElement).tagName === "INPUT") event.stopPropagation() }} />}>
                     <InputGroup>
 
                         <InputGroupAddon>
@@ -160,7 +160,7 @@ export const SearchPlaces = () => {
 
                         <InputGroupAddon align="inline-end">
                             <Tooltip>
-                                <TooltipTrigger render={<InputGroupButton size="icon-xs" aria-label={translation("layout.search.location.aria")} onClick={handleLocate} disabled={locating} />}>
+                                <TooltipTrigger render={<InputGroupButton size="icon-xs" aria-label={translation("layout.search.location.aria")} onClick={(event) => { event.stopPropagation(); handleLocate() }} disabled={locating} />}>
                                     {locating
                                         ? <LoaderCircleIcon className="animate-spin" aria-hidden="true" />
                                         : <MapPinIcon aria-hidden="true" />}
