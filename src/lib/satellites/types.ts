@@ -10,8 +10,8 @@ export interface Satellite {
     RA_OF_ASC_NODE: number;
     ARG_OF_PERICENTER: number;
     MEAN_ANOMALY: number;
-    EPHEMERIS_TYPE: number;
-    CLASSIFICATION_TYPE: string;
+    EPHEMERIS_TYPE: 0;
+    CLASSIFICATION_TYPE: "U" | "C";
     NORAD_CAT_ID: number;
     ELEMENT_SET_NO: number;
     REV_AT_EPOCH: number;
@@ -28,7 +28,6 @@ const STRING_FIELDS: ReadonlyArray<keyof Satellite> = [
     "OBJECT_NAME",
     "OBJECT_ID",
     "EPOCH",
-    "CLASSIFICATION_TYPE",
 ];
 
 const NUMBER_FIELDS: ReadonlyArray<keyof Satellite> = [
@@ -38,7 +37,6 @@ const NUMBER_FIELDS: ReadonlyArray<keyof Satellite> = [
     "RA_OF_ASC_NODE",
     "ARG_OF_PERICENTER",
     "MEAN_ANOMALY",
-    "EPHEMERIS_TYPE",
     "NORAD_CAT_ID",
     "ELEMENT_SET_NO",
     "REV_AT_EPOCH",
@@ -60,6 +58,9 @@ export function isSatellite(value: unknown): value is Satellite {
     for (const field of NUMBER_FIELDS) {
         if (typeof record[field] !== "number" || !Number.isFinite(record[field])) return false;
     }
+
+    if (record.EPHEMERIS_TYPE !== 0) return false;
+    if (record.CLASSIFICATION_TYPE !== "U" && record.CLASSIFICATION_TYPE !== "C") return false;
 
     return !Number.isNaN(Date.parse(record.EPOCH as string));
 }

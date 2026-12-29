@@ -3,6 +3,7 @@ import type { SatelliteLayer } from "@/contexts/layers";
 import { parseSatellites, type Satellite, type SatelliteSource } from "./types";
 
 const CELESTRAK_URL = "https://celestrak.org/NORAD/elements/gp.php";
+const CELESTRAK_SUPPLEMENTAL_URL = "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php";
 const CACHE_TTL_MS = 2 * 60 * 60 * 1000;
 
 const LAYER_GROUPS: Record<SatelliteLayer, string> = {
@@ -26,18 +27,32 @@ function isCachedLayer(value: unknown): value is CachedLayer {
     return typeof record.fetchedAt === "number" && Array.isArray(record.satellites);
 }
 
-async function fetchLayer(layer: SatelliteLayer): Promise<ReadonlyArray<Satellite>> {
+const SUPPLEMENTAL_FILES: Partial<Record<SatelliteLayer, string>> = {
+    starlink: "starlink",
+};
 
-    const group = LAYER_GROUPS[layer];
-    const url = `${CELESTRAK_URL}?GROUP=${group}&FORMAT=json`;
+async function fetchSatellites(url: string): Promise<ReadonlyArray<Satellite>> {
 
     const response = await fetch(url);
 
     if (!response.ok) {
-        throw new Error(`CelesTrak request failed for ${group}: ${response.status}`);
+        throw new Error(`CelesTrak request failed: ${response.status}`);
     }
 
     return parseSatellites(await response.json());
+}
+
+async function fetchLayer(layer: SatelliteLayer): Promise<ReadonlyArray<Satellite>> {
+
+    const group = LAYER_GROUPS[layer];
+
+    try {
+        return await fetchSatellites(`${CELESTRAK_URL}?GROUP=${group}&FORMAT=json`);
+    } catch (error) {
+        const supplemental = SUPPLEMENTAL_FILES[layer];
+        if (!supplemental) throw error;
+        return fetchSatellites(`${CELESTRAK_SUPPLEMENTAL_URL}?FILE=${supplemental}&FORMAT=json`);
+    }
 }
 
 export const apiSatelliteSource: SatelliteSource = {
