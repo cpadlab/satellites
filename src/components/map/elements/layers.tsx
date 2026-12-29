@@ -55,6 +55,12 @@ export const SatelliteLayers = () => {
         if (!map) return;
 
         const update = () => {
+            
+            const allLayers: ReadonlyArray<SatelliteLayer> = ["stations", "starlink", "visual", "weather", "navigation"];
+            for (const layer of allLayers) {
+                if (!activeLayers.includes(layer)) removeLayer(map, layer);
+            }
+            
             if (!map.isStyleLoaded()) return;
             for (const layer of activeLayers) {
                 ensureLayer(map, layer);
@@ -63,6 +69,7 @@ export const SatelliteLayers = () => {
                 const source = map.getSource(sourceId(layer)) as maplibregl.GeoJSONSource | undefined;
                 source?.setData(positionsToGeoJSON(propagateSatellites(state.satellites, new Date())));
             }
+
         };
 
         const handleStyleLoad = () => update();
@@ -84,7 +91,7 @@ export const SatelliteLayers = () => {
         const allLayers: ReadonlyArray<SatelliteLayer> = ["stations", "starlink", "visual", "weather", "navigation"];
         
         for (const layer of allLayers) {
-            if (!activeLayers.includes(layer) && map.isStyleLoaded()) {
+            if (!activeLayers.includes(layer)) {
                 removeLayer(map, layer);
             }
         }
