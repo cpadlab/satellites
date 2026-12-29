@@ -11,12 +11,14 @@ import type { Satellite } from "@/lib/satellites/types";
 
 const ALL_LAYERS: ReadonlyArray<SatelliteLayer> = ["stations", "starlink", "visual", "weather", "navigation"];
 
-export const DownloadPanel = () => {
+export const DownloadPanel = ({ open: controlledOpen, onOpenChange, hideTrigger = false }: { open?: boolean; onOpenChange?: (open: boolean) => void; hideTrigger?: boolean } = {}) => {
 
     const { t: translation } = useTranslation();
     const { activeLayers } = useLayers();
     const { getLayerState } = useSatellites();
-    const [open, setOpen] = useState(false);
+    const [internalOpen, setInternalOpen] = useState(false);
+    const open = controlledOpen ?? internalOpen;
+    const setOpen = (nextOpen: boolean) => { setInternalOpen(nextOpen); onOpenChange?.(nextOpen); };
     const [selected, setSelected] = useState<ReadonlyArray<SatelliteLayer>>([]);
 
     const availableLayers = useMemo(
@@ -54,12 +56,14 @@ export const DownloadPanel = () => {
     };
 
     return (
-        <div className="fixed bottom-4 left-16 z-10">
+        <div className={hideTrigger ? undefined : "fixed bottom-4 left-16 z-10"}>
             <Dialog open={open} onOpenChange={handleOpenChange}>
                 
-                <DialogTrigger render={<Button variant="secondary" size="icon" aria-label={translation("map.download.aria")} />}>
-                    <DownloadIcon className="h-4 w-4" aria-hidden="true" />
-                </DialogTrigger>
+                {!hideTrigger && (
+                    <DialogTrigger render={<Button variant="secondary" size="icon" aria-label={translation("map.download.aria")} />}>
+                        <DownloadIcon className="h-4 w-4" aria-hidden="true" />
+                    </DialogTrigger>
+                )}
 
                 <DialogContent>
 

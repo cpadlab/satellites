@@ -52,6 +52,12 @@
                 "in": "in {{duration}}",
                 "sourceUpload": "Served from your uploaded file"
             }
+        },
+        "menu": {
+            "label": "Menu",
+            "aria": "Open menu",
+            "tooltip": "Menu",
+            "cache": "Cache information"
         }
     },
     "map": {

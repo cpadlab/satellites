@@ -52,6 +52,12 @@
                 "in": "dentro de {{duration}}",
                 "sourceUpload": "Servido desde tu archivo subido"
             }
+        },
+        "menu": {
+            "label": "Menú",
+            "aria": "Abrir menú",
+            "tooltip": "Menú",
+            "cache": "Información de caché"
         }
     },
     "map": {

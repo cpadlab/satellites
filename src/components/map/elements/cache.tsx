@@ -62,9 +62,7 @@ const LayerCacheCollapsible = ({ layer, now }: { layer: SatelliteLayer; now: Dat
                                     date: formatDate(state.nextRefreshAt, i18n.language),
                                 })}
                             </p>
-                            <p className="text-muted-foreground">
-                                {translation(state.origin === "upload" ? "layout.layers.cache.sourceUpload" : state.fromCache ? "layout.layers.cache.sourceCache" : "layout.layers.cache.sourceApi")}
-                            </p>
+                            <p className="text-muted-foreground">{translation(state.origin === "upload" ? "layout.layers.cache.sourceUpload" : state.fromCache ? "layout.layers.cache.sourceCache" : "layout.layers.cache.sourceApi")}</p>
                         </>
                     ) : (
                         <p className="text-muted-foreground">{translation(state.status === "loading" ? "layout.layers.cache.loading" : state.status === "error" ? "layout.layers.cache.error" : "layout.layers.cache.notCached")}</p>
@@ -76,9 +74,8 @@ const LayerCacheCollapsible = ({ layer, now }: { layer: SatelliteLayer; now: Dat
     );
 };
 
-export const CachePanel = () => {
+export const CacheInfoContent = () => {
 
-    const { t: translation } = useTranslation();
     const { activeLayers } = useLayers();
     const [now, setNow] = useState(() => new Date());
 
@@ -89,7 +86,21 @@ export const CachePanel = () => {
 
     const visibleLayers = ALL_LAYERS.filter((layer) => activeLayers.includes(layer));
 
-    if (visibleLayers.length === 0) return null;
+    return (
+        <div className="flex max-h-[70dvh] w-80 max-w-[calc(100vw-2rem)] flex-col overflow-y-auto p-2">
+            {visibleLayers.map((layer) => (
+                <LayerCacheCollapsible key={layer} layer={layer} now={now} />
+            ))}
+        </div>
+    );
+};
+
+export const CachePanel = () => {
+
+    const { t: translation } = useTranslation();
+    const { activeLayers } = useLayers();
+
+    if (activeLayers.length === 0) return null;
 
     return (
         <div className="fixed bottom-4 left-4 z-10">
@@ -97,12 +108,8 @@ export const CachePanel = () => {
                 <HoverCardTrigger delay={200} closeDelay={200} render={<Button variant="secondary" size="icon" aria-label={translation("layout.layers.label")} />}>
                     <DatabaseIcon className="h-4 w-4" aria-hidden="true" />
                 </HoverCardTrigger>
-                <HoverCardContent side="top" align="start" className="max-h-[90dvh] w-80 overflow-y-auto p-2">
-                    <div className="flex flex-col">
-                        {visibleLayers.map((layer) => (
-                            <LayerCacheCollapsible key={layer} layer={layer} now={now} />
-                        ))}
-                    </div>
+                <HoverCardContent side="top" align="start" className="w-auto p-0">
+                    <CacheInfoContent />
                 </HoverCardContent>
             </HoverCard>
         </div>

@@ -1,16 +1,17 @@
 import type { ReactNode } from "react";
+import { SearchPlaces } from "./elements/search";
+import { MainMenu } from "./elements/menu";
 import { ThemeSelector } from "./elements/selectors/theme";
 import { LanguageSelector } from "./elements/selectors/language";
-import { SearchPlaces } from "./elements/search";
 import { LayersSelector } from "./elements/selectors/layers";
+import { CachePanel } from "../map/elements/cache";
+import { DownloadPanel } from "../map/elements/download";
+import { SourcePanel } from "../map/elements/source";
 import Logo from "@/assets/logo";
 import { MapControls } from "../map/elements/controls";
 import { SatelliteLayers } from "../map/elements/layers";
-import { CachePanel } from "../map/elements/cache";
 import { SatelliteHover } from "../map/elements/hover";
 import { SatelliteDetails } from "../map/elements/details";
-import { DownloadPanel } from "../map/elements/download";
-import { SourcePanel } from "../map/elements/source";
 
 interface LayoutProps {
     children: ReactNode;
@@ -28,22 +29,31 @@ const Layout = ({ children }: LayoutProps) => {
                 </div>
             </div>
 
-            <div className="fixed top-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+            <div className="fixed top-4 left-1/2 z-10 flex w-[min(24rem,calc(100vw-11rem))] -translate-x-1/2 gap-2 max-md:right-16 max-md:left-40 max-md:w-auto max-md:translate-x-0">
                 <SearchPlaces />
-                <LayersSelector />
+                <div className="max-md:hidden">
+                    <LayersSelector />
+                </div>
             </div>
             
             <div className="fixed top-4 right-4 flex gap-2 z-10">
-                <ThemeSelector />
-                <LanguageSelector />
+                <div className="flex gap-2 max-md:hidden">
+                    <ThemeSelector />
+                    <LanguageSelector />
+                </div>
+                <div className="md:hidden">
+                    <MainMenu />
+                </div>
             </div>
             
             {children}
 
-            <DownloadPanel />
+            <div className="max-md:hidden">
+                <CachePanel />
+                <DownloadPanel />
+                <SourcePanel />
+            </div>
 
-            <SourcePanel />
-            <CachePanel />
             <MapControls />
 
             <SatelliteLayers />

@@ -19,11 +19,13 @@ function formatSize(bytes: number): string {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export const SourcePanel = () => {
+export const SourcePanel = ({ open: controlledOpen, onOpenChange, hideTrigger = false }: { open?: boolean; onOpenChange?: (open: boolean) => void; hideTrigger?: boolean } = {}) => {
 
     const { t: translation, i18n } = useTranslation();
     const { mode, setMode, uploadMeta, uploadFile, clearUpload } = useSatellites();
-    const [open, setOpen] = useState(false);
+    const [internalOpen, setInternalOpen] = useState(false);
+    const open = controlledOpen ?? internalOpen;
+    const setOpen = (nextOpen: boolean) => { setInternalOpen(nextOpen); onOpenChange?.(nextOpen); };
     const [tab, setTab] = useState<SourceMode>(mode);
     const [uploadState, setUploadState] = useState<UploadState>(uploadMeta ? "done" : "idle");
     const [uploadError, setUploadError] = useState<string | null>(null);
@@ -63,13 +65,15 @@ export const SourcePanel = () => {
     const totalElements = uploadMeta ? Object.values(uploadMeta.layers).reduce((sum, count) => sum + (count ?? 0), 0) : 0;
 
     return (
-        <div className="fixed bottom-4 left-28 z-10">
+        <div className={hideTrigger ? undefined : "fixed bottom-4 left-28 z-10"}>
             <Dialog open={open} onOpenChange={handleOpenChange}>
                 
-                <DialogTrigger render={(<Button variant="secondary" size="icon" className="relative" aria-label={translation("map.source.aria")}/>)}>
-                    {mode === "api" ? <CloudIcon className="h-4 w-4" aria-hidden="true" /> : <FileJsonIcon className="h-4 w-4" aria-hidden="true" />}
-                    <Badge className="absolute -top-1.5 -right-1.5 h-4 px-1 text-[10px]">{translation(mode === "api" ? "map.source.api" : "map.source.file")}</Badge>
-                </DialogTrigger>
+                {!hideTrigger && (
+                    <DialogTrigger render={(<Button variant="secondary" size="icon" className="relative" aria-label={translation("map.source.aria")}/>)}>
+                        {mode === "api" ? <CloudIcon className="h-4 w-4" aria-hidden="true" /> : <FileJsonIcon className="h-4 w-4" aria-hidden="true" />}
+                        <Badge className="absolute -top-1.5 -right-1.5 h-4 px-1 text-[10px]">{translation(mode === "api" ? "map.source.api" : "map.source.file")}</Badge>
+                    </DialogTrigger>
+                )}
                 
                 <DialogContent>
 

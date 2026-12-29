@@ -36,11 +36,11 @@ export const MapControls = () => {
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10 items-center">
 
             <Tooltip>
-                <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label={translation("map.controls.zoomIn.aria")} onClick={() => map?.zoomIn()} />}>
-                    <PlusIcon aria-hidden="true" />
+                <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label={translation("map.controls.zoomOut.aria")} onClick={() => map?.zoomOut()} />}>
+                    <MinusIcon aria-hidden="true" />
                 </TooltipTrigger>
                 <TooltipContent>
-                    <p>{translation("map.controls.zoomIn.tooltip")}</p>
+                    <p>{translation("map.controls.zoomOut.tooltip")}</p>
                 </TooltipContent>
             </Tooltip>
 
@@ -49,11 +49,11 @@ export const MapControls = () => {
             </div>
 
             <Tooltip>
-                <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label={translation("map.controls.zoomOut.aria")} onClick={() => map?.zoomOut()} />}>
-                    <MinusIcon aria-hidden="true" />
+                <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label={translation("map.controls.zoomIn.aria")} onClick={() => map?.zoomIn()} />}>
+                    <PlusIcon aria-hidden="true" />
                 </TooltipTrigger>
                 <TooltipContent>
-                    <p>{translation("map.controls.zoomOut.tooltip")}</p>
+                    <p>{translation("map.controls.zoomIn.tooltip")}</p>
                 </TooltipContent>
             </Tooltip>
 
