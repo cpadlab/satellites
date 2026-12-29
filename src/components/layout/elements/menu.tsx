@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CheckIcon, CloudIcon, CookieIcon, DatabaseIcon, DownloadIcon, FileJsonIcon, LanguagesIcon, LaptopIcon, LayersIcon, MapIcon, MenuIcon, MoonIcon, SatelliteIcon, SunIcon } from "lucide-react";
+import { CheckIcon, CloudIcon, CookieIcon, DatabaseIcon, DownloadIcon, FileJsonIcon, LanguagesIcon, LaptopIcon, LayersIcon, MapIcon, MenuIcon, MoonIcon, RadarIcon, SatelliteIcon, SunIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -12,6 +12,7 @@ import { LAYER_COLORS } from "@/lib/satellites/colors";
 import { CacheInfoContent } from "../../map/elements/cache";
 import { DownloadPanel } from "../../map/elements/download";
 import { SourcePanel } from "../../map/elements/source";
+import { PassesPanel } from "../../map/elements/passes";
 import { COOKIE_POLICY_URL } from "../../cookies";
 
 const LAYER_OPTIONS: ReadonlyArray<SatelliteLayer> = ["stations", "starlink", "visual", "weather", "navigation"];
@@ -33,6 +34,7 @@ export const MainMenu = () => {
     const { basemap, setBasemap } = useBasemap();
     const [sourceOpen, setSourceOpen] = useState(false);
     const [downloadOpen, setDownloadOpen] = useState(false);
+    const [passesOpen, setPassesOpen] = useState(false);
 
     const currentLanguage = (i18n.resolvedLanguage ?? i18n.language).startsWith("en") ? "en" : "es";
 
@@ -102,6 +104,11 @@ export const MainMenu = () => {
                             {translation("map.source.title")}
                         </DropdownMenuItem>
 
+                        <DropdownMenuItem className="cursor-pointer" onClick={() => setPassesOpen(true)}>
+                            <RadarIcon aria-hidden="true" />
+                            {translation("map.passes.title")}
+                        </DropdownMenuItem>
+
                         <DropdownMenuItem className="cursor-pointer" onClick={() => setDownloadOpen(true)}>
                             <DownloadIcon aria-hidden="true" />
                             {translation("map.download.title")}
@@ -156,6 +163,7 @@ export const MainMenu = () => {
 
             <SourcePanel open={sourceOpen} onOpenChange={setSourceOpen} hideTrigger />
             <DownloadPanel open={downloadOpen} onOpenChange={setDownloadOpen} hideTrigger />
+            <PassesPanel open={passesOpen} onOpenChange={setPassesOpen} hideTrigger />
 
         </>
     );

@@ -150,6 +150,17 @@
             "satellite": "Satellite",
             "topographic": "Topographic",
             "night": "Night"
+        },
+        "passes": {
+            "aria": "Upcoming passes",
+            "tooltip": "Upcoming passes",
+            "title": "Upcoming passes over you",
+            "description": "Station and visible satellite passes over your location in the next 24 hours.",
+            "loading": "Calculating passes…",
+            "empty": "No passes above 10° in the next 24 hours.",
+            "maxElevation": "Max elevation {{degrees}}°",
+            "errorTitle": "Could not get your location",
+            "errorDescription": "Allow location access to calculate passes over you."
         }
     },
     "cookies": {

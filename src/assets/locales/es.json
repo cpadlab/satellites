@@ -150,6 +150,17 @@
             "satellite": "Satélite",
             "topographic": "Topográfico",
             "night": "Nocturno"
+        },
+        "passes": {
+            "aria": "Próximos pasos",
+            "tooltip": "Próximos pasos",
+            "title": "Próximos pasos sobre ti",
+            "description": "Pasos de estaciones y satélites visibles sobre tu ubicación en las próximas 24 horas.",
+            "loading": "Calculando pasos…",
+            "empty": "Sin pasos por encima de 10° en las próximas 24 horas.",
+            "maxElevation": "Elevación máxima {{degrees}}°",
+            "errorTitle": "No se ha podido obtener tu ubicación",
+            "errorDescription": "Permite la ubicación para calcular los pasos sobre ti."
         }
     },
     "cookies": {

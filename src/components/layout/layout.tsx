@@ -13,6 +13,7 @@ import { MapControls } from "../map/elements/controls";
 import { MapScale } from "../map/elements/scale";
 import { ClearMarkersButton } from "../map/elements/markers";
 import { BasemapSelector } from "../map/elements/basemap";
+import { PassesPanel } from "../map/elements/passes";
 import { SatelliteLayers } from "../map/elements/layers";
 import { SatelliteHover } from "../map/elements/hover";
 import { SatelliteDetails } from "../map/elements/details";
@@ -68,8 +69,9 @@ const Layout = ({ children }: LayoutProps) => {
             {children}
 
             <div className="max-md:hidden">
-                <div className="fixed bottom-4 left-40 z-10 max-md:hidden">
+                <div className="fixed bottom-4 left-40 z-10 flex gap-2 max-md:hidden">
                 <BasemapSelector />
+                <PassesPanel />
             </div>
             <CachePanel />
                 <DownloadPanel />
