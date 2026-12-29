@@ -8,6 +8,7 @@ import { MapControls } from "../map/elements/controls";
 import { SatelliteLayers } from "../map/elements/layers";
 import { CachePanel } from "../map/elements/cache";
 import { SatelliteHover } from "../map/elements/hover";
+import { SatelliteDetails } from "../map/elements/details";
 
 interface LayoutProps {
     children: ReactNode;
@@ -37,11 +38,12 @@ const Layout = ({ children }: LayoutProps) => {
             
             {children}
 
-            <SatelliteLayers />
-
             <CachePanel />
-            <SatelliteHover />
             <MapControls />
+
+            <SatelliteLayers />
+            <SatelliteHover />
+            <SatelliteDetails />
 
         </div>
     );

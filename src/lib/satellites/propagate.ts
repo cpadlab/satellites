@@ -6,6 +6,7 @@ export interface SatellitePosition {
     longitude: number;
     latitude: number;
     altitudeKm: number;
+    velocityKmS: number;
 }
 
 const satrecCache = new WeakMap<Satellite, SatRec>();
@@ -37,12 +38,14 @@ export function propagateSatellites(
         if (!result || typeof result.position === "boolean") continue;
 
         const geodetic = eciToGeodetic(result.position, gmst);
+        const velocity = typeof result.velocity === "boolean" ? null : result.velocity;
 
         positions.push({
             satellite,
             longitude: degreesLong(geodetic.longitude),
             latitude: degreesLat(geodetic.latitude),
             altitudeKm: geodetic.height,
+            velocityKmS: velocity ? Math.hypot(velocity.x, velocity.y, velocity.z) : 0,
         });
         
     }

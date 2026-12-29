@@ -1,0 +1,120 @@
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
+import { useLayers, type SatelliteLayer } from "@/contexts/layers";
+import { useMap } from "@/contexts/map";
+import { useSatellites } from "@/contexts/satellites";
+import { LAYER_COLORS } from "@/lib/satellites/colors";
+import { propagateSatellites } from "@/lib/satellites/propagate";
+import type { Satellite } from "@/lib/satellites/types";
+
+interface SelectedSatellite {
+    satellite: Satellite;
+    layer: SatelliteLayer;
+}
+
+function useIsMobile(): boolean {
+
+    const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 767px)").matches);
+
+    useEffect(() => {
+        const query = window.matchMedia("(max-width: 767px)");
+        const handleChange = () => setIsMobile(query.matches);
+        query.addEventListener("change", handleChange);
+        return () => query.removeEventListener("change", handleChange);
+    }, []);
+
+    return isMobile;
+
+}
+
+const DetailRow = ({ label, value }: { label: string; value: string }) => (
+    <div className="flex items-baseline justify-between gap-4 py-1.5 text-sm">
+        <span className="text-muted-foreground">{label}</span>
+        <span className="text-right font-medium tabular-nums">{value}</span>
+    </div>
+);
+
+export const SatelliteDetails = () => {
+
+    const { map } = useMap();
+    const { activeLayers } = useLayers();
+    const { layers } = useSatellites();
+    const { t: translation, i18n } = useTranslation();
+    const isMobile = useIsMobile();
+    const [selected, setSelected] = useState<SelectedSatellite | null>(null);
+    const [now, setNow] = useState(() => new Date());
+
+    useEffect(() => {
+
+        if (!map) return;
+
+        const handleClick = (event: { point: { x: number; y: number } }) => {
+            
+            const layerIds = activeLayers.map((layer) => `satellites-${layer}`).filter((id) => map.getLayer(id));
+            const features = layerIds.length > 0 ? map.queryRenderedFeatures([event.point.x, event.point.y], { layers: layerIds }) : [];
+
+            if (features.length === 0) return;
+
+            const feature = features[0];
+            const layer = activeLayers.find((candidate) => `satellites-${candidate}` === feature.layer.id);
+            const noradId = feature.properties?.noradId;
+            const satellite = layer ? layers[layer]?.satellites.find((candidate) => candidate.NORAD_CAT_ID === noradId) : undefined;
+
+            if (layer && satellite) setSelected({ satellite, layer });
+
+        };
+
+        map.on("click", handleClick);
+        return () => {
+            map.off("click", handleClick);
+        };
+
+    }, [map, activeLayers, layers]);
+
+    useEffect(() => {
+        if (!selected) return;
+        const interval = window.setInterval(() => setNow(new Date()), 1000);
+        return () => window.clearInterval(interval);
+    }, [selected]);
+
+    const position = useMemo(
+        () => selected ? propagateSatellites([selected.satellite], now)[0] : undefined,
+        [selected, now],
+    );
+
+    const satellite = selected?.satellite;
+    const periodMinutes = satellite && satellite.MEAN_MOTION > 0 ? 1440 / satellite.MEAN_MOTION : null;
+    const epoch = satellite ? new Date(satellite.EPOCH) : null;
+
+    return (
+        <Drawer open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }} swipeDirection={isMobile ? "down" : "right"} showSwipeHandle modal={false}>
+            <DrawerContent className="data-[swipe-axis=x]:w-96">
+                {selected && satellite && (
+                    <>
+                        
+                        <DrawerHeader>
+                            <DrawerTitle>{satellite.OBJECT_NAME}</DrawerTitle>
+                            <DrawerDescription className="flex items-center gap-1.5">
+                                <span className="size-2 rounded-full" style={{ backgroundColor: LAYER_COLORS[selected.layer] }} aria-hidden="true" />
+                                {translation(`layout.layers.options.${selected.layer}`)}
+                            </DrawerDescription>
+                        </DrawerHeader>
+
+                        <div className="flex-1 overflow-y-auto px-4 pb-4">
+                            <DetailRow label={translation("map.satellite.altitude")} value={position ? `${Math.round(position.altitudeKm).toLocaleString(i18n.language)} km` : "-"} />
+                            <DetailRow label={translation("map.satellite.velocity")} value={position ? `${position.velocityKmS.toFixed(2)} km/s` : "-"} />
+                            <DetailRow label={translation("map.satellite.norad")} value={String(satellite.NORAD_CAT_ID)} />
+                            <DetailRow label={translation("map.satellite.objectId")} value={satellite.OBJECT_ID} />
+                            <DetailRow label={translation("map.satellite.inclination")} value={`${satellite.INCLINATION.toFixed(2)}°`} />
+                            <DetailRow label={translation("map.satellite.eccentricity")} value={satellite.ECCENTRICITY.toFixed(6)} />
+                            <DetailRow label={translation("map.satellite.period")} value={periodMinutes ? translation("map.satellite.minutes", { count: Math.round(periodMinutes) }) : "-"} />
+                            <DetailRow label={translation("map.satellite.epoch")} value={epoch ? new Intl.DateTimeFormat(i18n.language, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", }).format(epoch) : "-"} />
+                        </div>
+                        
+                    </>
+                )}
+            </DrawerContent>
+        </Drawer>
+    );
+};

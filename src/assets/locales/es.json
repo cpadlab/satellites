@@ -73,7 +73,14 @@
         },
         "satellite": {
             "altitude": "Altitud",
-            "norad": "NORAD"
+            "norad": "NORAD",
+            "velocity": "Velocidad",
+            "inclination": "Inclinación",
+            "eccentricity": "Excentricidad",
+            "period": "Periodo orbital",
+            "epoch": "Época de los datos",
+            "objectId": "ID internacional",
+            "minutes": "{{count}} min"
         }
     }
 }
