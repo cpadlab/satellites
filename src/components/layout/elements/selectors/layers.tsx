@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useLayers } from "@/contexts/layers";
+import { LAYER_COLORS } from "@/lib/satellites/colors";
 
 export type SatelliteLayer = "stations" | "starlink" | "visual" | "weather" | "navigation";
 
@@ -56,7 +57,7 @@ export const LayersSelector = () => {
                     <DropdownMenuSeparator />
                     {LAYER_OPTIONS.map(({ value, label }) => (
                         <DropdownMenuCheckboxItem key={value} checked={activeLayers.includes(value)} onCheckedChange={() => toggleLayer(value)} onSelect={(event) => event.preventDefault()} className="cursor-pointer">
-                            <SatelliteIcon />
+                            <SatelliteIcon color={LAYER_COLORS[value]} />
                             <span>{translation(label)}</span>
                         </DropdownMenuCheckboxItem>
                     ))}

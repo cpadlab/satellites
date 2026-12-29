@@ -4,14 +4,7 @@ import { useLayers, type SatelliteLayer } from "@/contexts/layers";
 import { useMap } from "@/contexts/map";
 import { useSatellites } from "@/contexts/satellites";
 import { positionsToGeoJSON, propagateSatellites } from "@/lib/satellites/propagate";
-
-const LAYER_COLORS: Record<SatelliteLayer, string> = {
-    stations: "#e8590c",
-    starlink: "#f08c00",
-    visual: "#fab005",
-    weather: "#d9480f",
-    navigation: "#e67700",
-};
+import { LAYER_COLORS } from "@/lib/satellites/colors";
 
 const UPDATE_INTERVAL_MS = 1000;
 
