@@ -34,7 +34,9 @@
             "recent": "Recent searches",
             "noResults": "No results for \"{{query}}\"",
             "errorTitle": "Could not search for the place",
-            "errorDescription": "Try again in a few seconds."
+            "errorDescription": "Try again in a few seconds.",
+            "satellites": "Satellites",
+            "places": "Places"
         },
         "layers": {
             "label": "Layers",

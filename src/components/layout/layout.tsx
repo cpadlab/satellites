@@ -41,8 +41,10 @@ const Layout = ({ children }: LayoutProps) => {
                 </div>
             </div>
 
-            <div className="fixed top-4 left-1/2 z-10 flex w-[min(24rem,calc(100vw-11rem))] -translate-x-1/2 gap-2 max-md:right-16 max-md:left-40 max-md:w-auto max-md:translate-x-0">
-                <SearchPlaces />
+            <div className="fixed top-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 max-md:right-16 max-md:left-40 max-md:translate-x-0">
+                <div className="w-80 max-w-[calc(100vw-11rem)] max-md:w-full max-md:max-w-none">
+                    <SearchPlaces />
+                </div>
                 <div className="max-md:hidden">
                     <LayersSelector />
                 </div>

@@ -27,7 +27,11 @@ export function MapView({ dark }: { dark: boolean }) {
             style: styleRef.current,
             center: [-2.46, 36.84],
             zoom: 3,
-            attributionControl: false,
+            attributionControl: false, 
+            dragRotate: false, 
+            pitchWithRotate: false, 
+            touchPitch: false, 
+            maxPitch: 0,
         });
 
         setMap(mapRef.current);

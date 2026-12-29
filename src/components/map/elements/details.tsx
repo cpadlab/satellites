@@ -66,8 +66,16 @@ export const SatelliteDetails = () => {
         };
 
         map.on("click", handleClick);
+
+        const handleSelectSatellite = (event: Event) => {
+            const { noradId, layer } = (event as CustomEvent<{ noradId: number; layer: SatelliteLayer }>).detail;
+            const satellite = layers[layer]?.satellites.find((item) => item.NORAD_CAT_ID === noradId);
+            if (satellite) setSelected({ satellite, layer });
+        };
+        window.addEventListener("select-satellite", handleSelectSatellite);
         return () => {
             map.off("click", handleClick);
+            window.removeEventListener("select-satellite", handleSelectSatellite);
         };
 
     }, [map, activeLayers, layers]);

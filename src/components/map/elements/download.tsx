@@ -65,7 +65,7 @@ export const DownloadPanel = ({ open: controlledOpen, onOpenChange, hideTrigger 
                     </DialogTrigger>
                 )}
 
-                <DialogContent>
+                <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-md">
 
                     <DialogHeader>
                         <DialogTitle>{translation("map.download.title")}</DialogTitle>
@@ -80,8 +80,8 @@ export const DownloadPanel = ({ open: controlledOpen, onOpenChange, hideTrigger 
                                 <label key={layer} className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-accent has-disabled:cursor-not-allowed has-disabled:opacity-50">
                                     <Checkbox checked={selected.includes(layer)} disabled={!available} onCheckedChange={(checked) => toggleSelected(layer, checked === true)} />
                                     <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: LAYER_COLORS[layer] }} aria-hidden="true" />
-                                    <span className="flex-1">{translation(`layout.layers.options.${layer}`)}</span>
-                                    <span className="text-muted-foreground">{available ? translation("map.download.elements", { count: state.satellites.length }) : translation("map.download.notAvailable")}</span>
+                                    <span className="min-w-0 flex-1 leading-snug">{translation(`layout.layers.options.${layer}`)}</span>
+                                    <span className="shrink-0 text-right text-xs whitespace-nowrap text-muted-foreground sm:text-sm">{available ? translation("map.download.elements", { count: state.satellites.length }) : translation("map.download.notAvailable")}</span>
                                 </label>
                             );
                         })}

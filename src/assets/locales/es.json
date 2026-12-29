@@ -34,7 +34,9 @@
             "recent": "Búsquedas recientes",
             "noResults": "Sin resultados para «{{query}}»",
             "errorTitle": "No se ha podido buscar el lugar",
-            "errorDescription": "Inténtalo de nuevo en unos segundos."
+            "errorDescription": "Inténtalo de nuevo en unos segundos.",
+            "satellites": "Satélites",
+            "places": "Lugares"
         },
         "layers": {
             "label": "Capas",
