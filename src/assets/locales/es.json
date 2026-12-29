@@ -142,6 +142,14 @@
             "description": "Se quitarán todos los marcadores que has puesto en el mapa.",
             "cancel": "Cancelar",
             "confirm": "Eliminar"
+        },
+        "basemap": {
+            "aria": "Tipo de mapa",
+            "tooltip": "Tipo de mapa",
+            "minimal": "Minimalista",
+            "satellite": "Satélite",
+            "topographic": "Topográfico",
+            "night": "Nocturno"
         }
     },
     "cookies": {

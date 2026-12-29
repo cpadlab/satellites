@@ -5,6 +5,7 @@ import { LayersProvider } from './contexts/layers';
 import { MapProvider } from './contexts/map';
 import { SatellitesProvider } from './contexts/satellites';
 import { MarkersProvider } from './contexts/markers';
+import { BasemapProvider } from './contexts/basemap';
 import { Toaster } from './components/ui/toast';
 import { CookieBanner } from './components/cookies';
 
@@ -20,7 +21,9 @@ export function Providers({ children }: ProvidersProps) {
                     <MapProvider>
                         <SatellitesProvider>
                             <MarkersProvider>
-                                {children}
+                                <BasemapProvider>
+                                    {children}
+                                </BasemapProvider>
                             </MarkersProvider>
                         </SatellitesProvider>
                         <Toaster />

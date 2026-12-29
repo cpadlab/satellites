@@ -12,6 +12,7 @@ import Logo from "@/assets/logo";
 import { MapControls } from "../map/elements/controls";
 import { MapScale } from "../map/elements/scale";
 import { ClearMarkersButton } from "../map/elements/markers";
+import { BasemapSelector } from "../map/elements/basemap";
 import { SatelliteLayers } from "../map/elements/layers";
 import { SatelliteHover } from "../map/elements/hover";
 import { SatelliteDetails } from "../map/elements/details";
@@ -43,8 +44,8 @@ const Layout = ({ children }: LayoutProps) => {
                 </div>
             </div>
 
-            <div className="fixed top-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 max-md:right-16 max-md:left-40 max-md:translate-x-0">
-                <div className="w-80 max-w-[calc(100vw-11rem)] max-md:w-full max-md:max-w-none">
+            <div className="fixed top-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 max-md:top-3 max-md:right-16 max-md:left-40 max-md:translate-x-0">
+                <div className="w-80 max-w-[calc(100vw-11rem)] max-md:w-full max-md:min-w-0 max-md:max-w-none">
                     <SearchPlaces />
                 </div>
                 <div className="max-md:hidden">
@@ -58,7 +59,7 @@ const Layout = ({ children }: LayoutProps) => {
                     <ThemeSelector />
                     <LanguageSelector />
                 </div>
-                <div className="flex gap-2 md:hidden">
+                <div className="flex gap-2 md:hidden [&>div]:hidden">
                     <ClearMarkersButton />
                     <MainMenu />
                 </div>
@@ -67,7 +68,10 @@ const Layout = ({ children }: LayoutProps) => {
             {children}
 
             <div className="max-md:hidden">
-                <CachePanel />
+                <div className="fixed bottom-4 left-40 z-10 max-md:hidden">
+                <BasemapSelector />
+            </div>
+            <CachePanel />
                 <DownloadPanel />
                 <SourcePanel />
             </div>

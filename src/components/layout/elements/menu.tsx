@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CheckIcon, CloudIcon, CookieIcon, DatabaseIcon, DownloadIcon, FileJsonIcon, LanguagesIcon, LaptopIcon, LayersIcon, MenuIcon, MoonIcon, SatelliteIcon, SunIcon } from "lucide-react";
+import { CheckIcon, CloudIcon, CookieIcon, DatabaseIcon, DownloadIcon, FileJsonIcon, LanguagesIcon, LaptopIcon, LayersIcon, MapIcon, MenuIcon, MoonIcon, SatelliteIcon, SunIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useLayers, type SatelliteLayer } from "@/contexts/layers";
 import { useSatellites } from "@/contexts/satellites";
 import { useTheme, type Theme } from "@/contexts/theme";
+import { useBasemap, type BasemapType } from "@/contexts/basemap";
 import { LAYER_COLORS } from "@/lib/satellites/colors";
 import { CacheInfoContent } from "../../map/elements/cache";
 import { DownloadPanel } from "../../map/elements/download";
@@ -14,6 +15,8 @@ import { SourcePanel } from "../../map/elements/source";
 import { COOKIE_POLICY_URL } from "../../cookies";
 
 const LAYER_OPTIONS: ReadonlyArray<SatelliteLayer> = ["stations", "starlink", "visual", "weather", "navigation"];
+
+const BASEMAP_OPTIONS: ReadonlyArray<BasemapType> = ["minimal", "satellite", "topographic", "night"];
 
 const THEME_OPTIONS: ReadonlyArray<{ value: Theme; Icon: typeof SunIcon }> = [
     { value: "light", Icon: SunIcon },
@@ -27,6 +30,7 @@ export const MainMenu = () => {
     const { theme, setTheme } = useTheme();
     const { activeLayers, toggleLayer } = useLayers();
     const { mode, uploadMeta } = useSatellites();
+    const { basemap, setBasemap } = useBasemap();
     const [sourceOpen, setSourceOpen] = useState(false);
     const [downloadOpen, setDownloadOpen] = useState(false);
 
@@ -64,6 +68,21 @@ export const MainMenu = () => {
                                         <SatelliteIcon color={LAYER_COLORS[layer]} />
                                         <span>{translation(`layout.layers.options.${layer}`)}</span>
                                     </DropdownMenuCheckboxItem>
+                                ))}
+                            </DropdownMenuSubContent>
+                        </DropdownMenuSub>
+
+                        <DropdownMenuSub>
+                            <DropdownMenuSubTrigger className="cursor-pointer">
+                                <MapIcon aria-hidden="true" />
+                                {translation("map.basemap.aria")}
+                            </DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent className="w-48">
+                                {BASEMAP_OPTIONS.map((type) => (
+                                    <DropdownMenuItem key={type} onClick={() => setBasemap(type)} className="flex cursor-pointer items-center justify-between gap-2">
+                                        <span>{translation(`map.basemap.${type}`)}</span>
+                                        {basemap === type && <CheckIcon className="h-4 w-4" aria-hidden="true" />}
+                                    </DropdownMenuItem>
                                 ))}
                             </DropdownMenuSubContent>
                         </DropdownMenuSub>

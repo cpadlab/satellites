@@ -41,7 +41,7 @@ export const MapScale = () => {
     if (!scale) return null;
 
     return (
-        <div className="fixed right-4 bottom-4 z-10 flex flex-col items-end gap-1">
+        <div className="fixed right-4 bottom-4 z-10 max-md:bottom-20 flex flex-col items-end gap-1">
             <Badge variant="secondary" className="tabular-nums">{scale.label}</Badge>
             <div className="h-1.5 border-x border-b border-foreground/60" style={{ width: scale.width }} aria-hidden="true" />
         </div>
