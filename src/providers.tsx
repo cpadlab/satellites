@@ -4,6 +4,7 @@ import { TooltipProvider } from './components/ui/tooltip';
 import { LayersProvider } from './contexts/layers';
 import { MapProvider } from './contexts/map';
 import { SatellitesProvider } from './contexts/satellites';
+import { Toaster } from './components/ui/toast';
 
 interface ProvidersProps {
     children: ReactNode;
@@ -18,6 +19,7 @@ export function Providers({ children }: ProvidersProps) {
                         <SatellitesProvider>
                             {children}
                         </SatellitesProvider>
+                        <Toaster />
                     </MapProvider>
                 </LayersProvider>
             </TooltipProvider>
