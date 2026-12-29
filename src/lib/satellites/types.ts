@@ -25,6 +25,7 @@ export interface LayerData {
     cachedAt: Date;
     nextRefreshAt: Date;
     fromCache: boolean;
+    origin: "api" | "cache" | "upload";
 }
 
 export interface SatelliteSource {

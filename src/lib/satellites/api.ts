@@ -65,6 +65,7 @@ export const apiSatelliteSource: SatelliteSource = {
             cachedAt: new Date(entry.fetchedAt),
             nextRefreshAt: new Date(entry.fetchedAt + CACHE_TTL_MS),
             fromCache,
+            origin: fromCache ? "cache" : "api",
         });
 
         if (isCachedLayer(cached) && Date.now() - cached.fetchedAt < CACHE_TTL_MS) {
